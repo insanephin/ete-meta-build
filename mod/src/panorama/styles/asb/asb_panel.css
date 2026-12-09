@@ -1,0 +1,224 @@
+CitadelHeroBuildsSelector .HeroSelectorHeader .HeroSelectorTabContainer .HeroSelectorTab.AsbTab
+{
+	margin-left: 10px;
+	margin-right: 0px;
+}
+
+CitadelHeroBuildsSelector .HeroSelectorHeader .HeroSelectorTabContainer .HeroSelectorTab.AsbTab .tab_icon
+{
+	background-image: url("s2r://panorama/images/icons/icon_friends.vsvg");
+	background-size: cover;
+}
+
+CitadelHeroBuildsSelector.AsbShowCommunity .HeroSelectorHeader .HeroSelectorTab.AsbTab .tab_bg
+{
+	visibility: visible;
+	animation-name: UIGroove;
+	animation-duration: 1s;
+	animation-iteration-count: infinite;
+}
+
+CitadelHeroBuildsSelector.AsbShowCommunity .HeroSelectorHeader .HeroSelectorTab.AsbTab .TabLabel
+{
+	color: offBlack;
+}
+
+CitadelHeroBuildsSelector.AsbShowCommunity .HeroSelectorHeader .HeroSelectorTab.AsbTab .tab_icon
+{
+	wash-color: offBlack;
+}
+
+CitadelHeroBuildsSelector.AsbShowCommunity .HeroSelectorHeader .HeroSelectorTab.MyBuilds .tab_bg,
+CitadelHeroBuildsSelector.AsbShowCommunity .HeroSelectorHeader .HeroSelectorTab.PublicBuilds .tab_bg
+{
+	visibility: collapse;
+}
+
+CitadelHeroBuildsSelector.AsbShowCommunity .HeroSelectorHeader .HeroSelectorTab.MyBuilds .TabLabel,
+CitadelHeroBuildsSelector.AsbShowCommunity .HeroSelectorHeader .HeroSelectorTab.PublicBuilds .TabLabel
+{
+	color: offWhite;
+}
+
+CitadelHeroBuildsSelector.AsbShowCommunity .HeroSelectorHeader .HeroSelectorTab.MyBuilds .tab_icon,
+CitadelHeroBuildsSelector.AsbShowCommunity .HeroSelectorHeader .HeroSelectorTab.PublicBuilds .tab_icon
+{
+	wash-color: deadlockGreen;
+}
+
+CitadelHeroBuildsSelector #AsbCommunity
+{
+	visibility: collapse;
+}
+
+CitadelHeroBuildsSelector.AsbShowCommunity #AsbCommunity
+{
+	visibility: visible;
+}
+
+CitadelHeroBuildsSelector.AsbShowCommunity .MainContainer #HeroBuildList,
+CitadelHeroBuildsSelector.AsbShowCommunity .MainContainer #HeroBuildListLoading
+{
+	visibility: collapse;
+}
+
+CitadelHeroBuildsSelector .AsbRoot
+{
+	width: fill-parent-flow( 1.0 );
+	height: 100%;
+	flow-children: down;
+	background-color: offBlack;
+}
+
+CitadelHeroBuildsSelector .AsbHeader
+{
+	width: 100%;
+	padding: 6px 20px 6px 20px;
+}
+
+CitadelHeroBuildsSelector .AsbStatus
+{
+	horizontal-align: right;
+	font-size: 14px;
+	font-weight: semi-bold;
+	color: offWhite&70;
+}
+
+CitadelHeroBuildsSelector .AsbBody
+{
+	width: 100%;
+	height: fill-parent-flow( 1.0 );
+	flow-children: right;
+}
+
+CitadelHeroBuildsSelector .AsbHeroList
+{
+	width: 180px;
+	height: 100%;
+	flow-children: down;
+	overflow: squish scroll;
+	border-right: 1px solid offWhite&10;
+}
+
+CitadelHeroBuildsSelector .AsbHeroButton
+{
+	width: 100%;
+	padding: 8px 10px 8px 16px;
+	background-image: url("s2r://panorama/images/textures/paper_tile_1k_02_dark_psd.vtex");
+}
+
+CitadelHeroBuildsSelector .AsbHeroButton:nth-child(even)
+{
+	background-color: #ffffff05;
+	background-img-opacity: 0.7;
+}
+
+CitadelHeroBuildsSelector .AsbHeroButton:hover
+{
+	background-color: #ffffff10;
+	brightness: 1.4;
+}
+
+CitadelHeroBuildsSelector .AsbHeroButton.Selected
+{
+	background-color: buildsColor&30;
+	background-img-opacity: 0.5;
+}
+
+CitadelHeroBuildsSelector .AsbHeroButton .AsbButtonLabel
+{
+	font-family: oracle;
+	font-size: 18px;
+	font-weight: medium;
+	color: offWhite;
+	text-overflow: shrink;
+}
+
+CitadelHeroBuildsSelector .AsbHeroButton.Current .AsbButtonLabel
+{
+	color: deadlockGreen;
+	font-weight: semi-bold;
+}
+
+CitadelHeroBuildsSelector .AsbBuildList
+{
+	width: fill-parent-flow( 1.0 );
+	height: 100%;
+	flow-children: down;
+	overflow: squish scroll;
+}
+
+CitadelHeroBuildsSelector .AsbWarn
+{
+	font-size: 15px;
+	color: colorEnemy;
+	padding: 8px 20px;
+}
+
+CitadelHeroBuildsSelector .AsbBuildRow
+{
+	width: 100%;
+	min-height: 45px;
+	flow-children: right;
+	padding: 8px 10px 8px 20px;
+	background-image: url("s2r://panorama/images/textures/paper_tile_1k_02_dark_psd.vtex");
+}
+
+CitadelHeroBuildsSelector .AsbBuildRow:nth-child(even)
+{
+	background-color: #ffffff05;
+	background-img-opacity: 0.7;
+}
+
+CitadelHeroBuildsSelector .AsbBuildRow:hover
+{
+	background-color: #ffffff10;
+	brightness: 1.4;
+}
+
+CitadelHeroBuildsSelector .AsbBuildRow.Selected
+{
+	background-color: buildsColor&30;
+	background-img-opacity: 0.5;
+}
+
+CitadelHeroBuildsSelector .AsbBuildInfo
+{
+	width: fill-parent-flow( 1.0 );
+	flow-children: down;
+	vertical-align: center;
+}
+
+CitadelHeroBuildsSelector .AsbBuildName
+{
+	font-family: oracle;
+	font-size: 22px;
+	font-weight: medium;
+	color: offWhite;
+}
+
+CitadelHeroBuildsSelector .AsbBuildMeta
+{
+	font-size: 14px;
+	color: offWhite&70;
+}
+
+CitadelHeroBuildsSelector .AsbAction
+{
+	vertical-align: center;
+	width: 130px;
+	margin-left: 6px;
+}
+
+CitadelHeroBuildsSelector .AsbAction .ButtonLabel
+{
+	text-overflow: shrink;
+}
+
+CitadelHeroBuildsSelector .AsbNote,
+CitadelHeroBuildsSelector .AsbHint
+{
+	font-size: 14px;
+	color: offWhite&70;
+	padding: 10px 20px;
+}

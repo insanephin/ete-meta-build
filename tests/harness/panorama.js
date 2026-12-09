@@ -56,6 +56,7 @@ class Panel {
     RemoveAndDeleteChildren() { this.children.slice().forEach((c) => c.DeleteAsync(0)); }
     SetPanelEvent(ev, fn) { this.events = this.events || {}; this.events[ev] = fn; }
     activate() { if (this.events && this.events.onactivate) this.events.onactivate(); }
+    click() { this.emit("Activated"); this.activate(); }
     FindChildTraverse(id) {
         for (const c of this.children) {
             if (c.id === id) return c;
@@ -164,7 +165,7 @@ function createEnv(opts = {}) {
             return p;
         },
         RegisterEventHandler: (ev, panel, fn) => { (panel.handlers[ev] = panel.handlers[ev] || []).push(fn); },
-        DispatchEvent: () => {},
+        DispatchEvent: (ev, panel) => { if (ev === "Activated" && panel) panel.click(); },
     };
     env.loadScript = (files, globals = {}) => {
         const sandbox = vm.createContext(Object.assign({ $: env.$, Date, JSON, Math, Number, String, Array, Object, encodeURIComponent, decodeURIComponent }, globals));
@@ -183,4 +184,41 @@ function createEnv(opts = {}) {
     return env;
 }
 
-module.exports = { createEnv, fixtureText, fixtureData, okFetch, RELAY_URL };
+function addTabBar(env, ASB) {
+    const $ = env.$;
+    const bar = $.CreatePanel("Panel", env.context, "", { "class": "HeroSelectorTabContainer" });
+    env.filterCalls = [];
+    env.setTabFilter = (tab) => {
+        env.filterCalls.push(tab);
+        env.context.SetHasClass("ShowMyBuilds", tab === 1);
+        env.context.SetHasClass("ShowPublicBuilds", tab === 2);
+    };
+    const my = $.CreatePanel("Panel", bar, "AsbTabMyBuilds", { "class": "MyBuilds HeroSelectorTab" });
+    my.SetPanelEvent("onactivate", () => env.setTabFilter(1));
+    const pub = $.CreatePanel("Panel", bar, "AsbTabPublicBuilds", { "class": "PublicBuilds HeroSelectorTab" });
+    pub.SetPanelEvent("onactivate", () => env.setTabFilter(2));
+    const ours = $.CreatePanel("Panel", bar, "AsbTabCommunity", { "class": "AsbTab HeroSelectorTab" });
+    ours.SetPanelEvent("onactivate", () => ASB.ShowCommunity());
+    return { bar, my, pub, ours };
+}
+
+function addTabMod(env, tabs, { startOn = false } = {}) {
+    const mod = { on: false };
+    mod.tab = env.$.CreatePanel("Panel", tabs.bar, "", { "class": "OtherModTab" });
+    mod.tab.SetPanelEvent("onactivate", () => {
+        if (mod.on) return;
+        mod.on = true;
+        env.context.SetHasClass("ShowPublicBuilds", true);
+        env.context.SetHasClass("ShowMyBuilds", false);
+    });
+    [[tabs.my, 1], [tabs.pub, 2]].forEach(([panel, tab]) => {
+        panel.SetPanelEvent("onactivate", () => {
+            mod.on = false;
+            env.setTabFilter(tab);
+        });
+    });
+    if (startOn) mod.tab.activate();
+    return mod;
+}
+
+module.exports = { createEnv, addTabBar, addTabMod, fixtureText, fixtureData, okFetch, RELAY_URL };

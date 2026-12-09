@@ -14,6 +14,8 @@ var ASB = (function () {
     var STATUS_HOLD = 4;
     var BUSY_MAX = 12;
     var DISMISS_AFTER = 3;
+    var TAB_GRACE = 1000;
+    var TAB_RESCAN = [0.1, 1, 3];
 
     var OVERLAY_STYLE = "width: 100%; height: 100%; ignore-parent-flow: true; z-index: 9999; background-color: #000000b0;";
     var BOX_STYLE = "horizontal-align: center; vertical-align: center; flow-children: down; padding: 26px 56px; " +
@@ -43,6 +45,9 @@ var ASB = (function () {
     var searchDirty = false;
     var runStarted = 0;
     var shownResult = { id: null, key: null };
+    var hookedTabs = [];
+    var otherTabOn = false;
+    var ignoreTab = null;
 
     function log(msg) { $.Msg("[ASB] " + msg); }
     function root() { return $.GetContextPanel(); }
@@ -233,6 +238,13 @@ var ASB = (function () {
     }
 
     function showCommunity() {
+        hookTabs();
+        if (otherTabOn !== false && barTabs().some(function (p) { return !isStockTab(p); })) {
+            var stock = find(root().BHasClass("ShowMyBuilds") ? "AsbTabMyBuilds" : "AsbTabPublicBuilds");
+            ignoreTab = { panel: stock, until: now() + TAB_GRACE };
+            activate(stock);
+            otherTabOn = false;
+        }
         root().AddClass("AsbShowCommunity");
     }
 
@@ -245,14 +257,35 @@ var ASB = (function () {
         }
     }
 
-    function hookGameTabs() {
-        ["AsbTabMyBuilds", "AsbTabPublicBuilds"].forEach(function (id) {
-            try {
-                $.RegisterEventHandler("Activated", find(id), hideCommunity);
-            } catch (e) {
-                log("tab hook failed: " + e);
-            }
-        });
+    function isStockTab(p) { return p.id === "AsbTabMyBuilds" || p.id === "AsbTabPublicBuilds"; }
+
+    function barTabs() {
+        var ours = find("AsbTabCommunity");
+        return ours ? ours.GetParent().Children().filter(function (p) { return p !== ours; }) : [];
+    }
+
+    function onTab(tab, stock) {
+        if (ignoreTab && ignoreTab.panel === tab) {
+            var ignored = now() < ignoreTab.until;
+            ignoreTab = null;
+            if (ignored) return;
+        }
+        otherTabOn = !stock;
+        hideCommunity();
+    }
+
+    function hookTabs() {
+        try {
+            barTabs().forEach(function (tab) {
+                if (hookedTabs.indexOf(tab) >= 0) return;
+                var stock = isStockTab(tab);
+                hookedTabs.push(tab);
+                if (!stock) otherTabOn = null;
+                $.RegisterEventHandler("Activated", tab, function () { onTab(tab, stock); });
+            });
+        } catch (e) {
+            log("tab hook failed: " + e);
+        }
     }
 
     function visibleResults() {
@@ -371,7 +404,7 @@ var ASB = (function () {
             search(id, onDone);
         }
         if (root().BHasClass("ShowPublicBuilds")) { go(); return; }
-        suppressHideUntil = now() + 1000;
+        suppressHideUntil = now() + TAB_GRACE;
         activate(find("AsbTabPublicBuilds"));
         waitFor(function () { return root().BHasClass("ShowPublicBuilds"); }, SELECT_TIMEOUT, function (ok) {
             if (!ok) log("public tab not shown");
@@ -503,7 +536,8 @@ var ASB = (function () {
 
     function init() {
         hideBusy();
-        hookGameTabs();
+        hookTabs();
+        TAB_RESCAN.forEach(function (t) { $.Schedule(t, hookTabs); });
         if (data) {
             currentHero = detectCurrentHero();
             renderHeroes();

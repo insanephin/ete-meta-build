@@ -35,8 +35,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          updated=$(python3 -I -c "import json; print(json.load(open('dist/info.json'))['post_updated'])")
           gh release create "$GITHUB_REF_NAME" dist/ete-meta-build.zip dist/pak90_dir.vpk \
             --verify-tag \
-            --title "$GITHUB_REF_NAME (메타 빌드 $updated)" \
+            --title "$GITHUB_REF_NAME" \
             --notes-file dist/notes.md

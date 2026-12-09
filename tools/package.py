@@ -129,11 +129,9 @@ def package(out_dir):
     updated = data["post_updated"]
     n_heroes = len(data["heroes"])
     n_builds = sum(len(h["builds"]) for h in data["heroes"])
-    with open(os.path.join(out_dir, "info.json"), "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"post_updated": updated, "heroes": n_heroes, "builds": n_builds}, f, indent=1)
     with open(os.path.join(out_dir, "notes.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(f"메타 빌드 갱신일: {updated}\n영웅 {n_heroes}명, 빌드 {n_builds}개\n\n"
-                f"`{PAK}`를 `Deadlock/game/citadel/addons/`에 넣으세요 (Deadlock 종료 상태에서).\n")
+                f"Deadlock 종료 후 `{PAK}`를 `Deadlock/game/citadel/addons/`에 넣으세요.\n")
     print(f"post_updated {updated}: {n_heroes} heroes, {n_builds} builds -> {out_dir}")
     return out_vpk
 

@@ -27,6 +27,10 @@ var ASB = (function () {
     var OTHER_HERO_MSG = "현재 플레이 중인 영웅의 빌드만 미리보기·적용할 수 있습니다.";
 
     var data = (typeof ASB_BAKED !== "undefined") ? ASB_BAKED : null;
+    var baked = data;
+    var liveState = "loading";
+    var pendingData = null;
+    var selectedHero = null;
     var currentHero = null;
     var heroButtons = {};
     var busy = false;
@@ -46,7 +50,11 @@ var ASB = (function () {
     function now() { return Date.now(); }
 
     function baseStatus() {
-        return data ? "업데이트 " + data.post_updated : "빌드 데이터 없음";
+        if (!data) return liveState === "failed" ? "빌드 데이터를 불러오지 못했습니다." : "빌드 데이터를 불러오는 중…";
+        var text = "업데이트 " + data.post_updated;
+        if (liveState === "loading") return text + " · 최신 데이터 확인 중…";
+        if (liveState === "failed") return text + " · 내장 데이터 (최신 데이터를 불러오지 못함)";
+        return text;
     }
 
     function setStatus(text) {
@@ -134,6 +142,11 @@ var ASB = (function () {
         }
         busy = false;
         hideBusy();
+        if (pendingData) {
+            var next = pendingData;
+            pendingData = null;
+            applyData(next);
+        }
         if (msg) setStatus(msg);
     }
 
@@ -193,6 +206,7 @@ var ASB = (function () {
     }
 
     function selectHero(h) {
+        selectedHero = h.hero;
         Object.keys(heroButtons).forEach(function (code) {
             heroButtons[code].SetHasClass("Selected", code === h.hero);
         });
@@ -460,14 +474,44 @@ var ASB = (function () {
         });
     }
 
+    function applyData(next) {
+        var previewed = null;
+        Object.keys(rowById).forEach(function (id) { if (rowById[id] === previewRow) previewed = id; });
+        data = next;
+        currentHero = detectCurrentHero();
+        renderHeroes();
+        var pick = null;
+        data.heroes.forEach(function (h) { if (h.hero === selectedHero) pick = h; });
+        if (!pick) data.heroes.forEach(function (h) { if (h.hero === currentHero) pick = h; });
+        if (pick) selectHero(pick);
+        if (previewed && rowById[previewed]) markPreview(rowById[previewed]);
+        setStatus(baseStatus());
+    }
+
+    function onLive(result) {
+        if (!result.ok) {
+            liveState = "failed";
+            if (!busy) setStatus(baseStatus());
+            return;
+        }
+        liveState = "live";
+        var next = ASB_LIVE.Choose(baked, result.data);
+        if (next === data) { if (!busy) setStatus(baseStatus()); return; }
+        if (busy) { pendingData = next; return; }
+        applyData(next);
+    }
+
     function init() {
         hideBusy();
         hookGameTabs();
-        if (!data) { setStatus(baseStatus()); return; }
-        currentHero = detectCurrentHero();
-        renderHeroes();
-        data.heroes.forEach(function (h) { if (h.hero === currentHero) selectHero(h); });
+        if (data) {
+            currentHero = detectCurrentHero();
+            renderHeroes();
+            data.heroes.forEach(function (h) { if (h.hero === currentHero) selectHero(h); });
+        }
+        if (typeof ASB_LIVE === "undefined") liveState = "failed";
         setStatus(baseStatus());
+        if (liveState === "loading") ASB_LIVE.Load(root(), onLive);
     }
 
     return { Init: init, ShowCommunity: showCommunity };

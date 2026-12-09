@@ -131,7 +131,9 @@ def package(out_dir):
     n_builds = sum(len(h["builds"]) for h in data["heroes"])
     with open(os.path.join(out_dir, "notes.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(f"메타 빌드 갱신일: {updated}\n영웅 {n_heroes}명, 빌드 {n_builds}개\n\n"
-                f"Deadlock 종료 후 `{PAK}`를 `Deadlock/game/citadel/addons/`에 넣으세요.\n")
+                f"Deadlock 종료 후 `{PAK}`를 `Deadlock/game/citadel/addons/`에 넣으세요.\n\n"
+                "빌드 브라우저를 열 때 GitHub Pages(insanephin.github.io)에서 최신 빌드 목록을 불러옵니다. "
+                "실패하면 모드에 포함된 목록을 씁니다.\n")
     print(f"post_updated {updated}: {n_heroes} heroes, {n_builds} builds -> {out_dir}")
     return out_vpk
 

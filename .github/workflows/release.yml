@@ -23,6 +23,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Run tests
+        run: node --test tests/
+
       - name: Check compiled files match mod/src
         run: python3 -I tools/package.py --check
 

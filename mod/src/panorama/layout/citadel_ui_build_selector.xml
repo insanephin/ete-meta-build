@@ -6,6 +6,7 @@
 	</styles>
 	<scripts>
 		<include src="file://{resources}/scripts/asb/asb_data.js" />
+		<include src="file://{resources}/scripts/asb/asb_live.js" />
 		<include src="file://{resources}/scripts/asb/asb_main.js" />
 	</scripts>
 	<snippets>

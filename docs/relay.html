@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>ASB relay</title>
+</head>
+<body>
+<script>
+(function () {
+    "use strict";
+    var DATA_URL = "https://raw.githubusercontent.com/insanephin/ete-meta-build/main/data/builds.json";
+    var MAX_CHUNK = 3800;
+    var DEFAULT_DELAY = 20;
+    var answers = {};
+    var busy = Promise.resolve();
+
+    function title(s) { document.title = s; }
+    function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function noSpace(s) {
+        return s.replace(/\s/g, function (c) { return "\\u" + ("000" + c.charCodeAt(0).toString(16)).slice(-4); });
+    }
+    function oneLine(s) { return String(s).replace(/\s+/g, "_").slice(0, 300); }
+
+    function parse() {
+        var m = /[#&]q=([^&]*)/.exec(location.hash);
+        if (!m) return null;
+        try { return JSON.parse(decodeURIComponent(m[1])); } catch (e) { return { bad: String(e) }; }
+    }
+
+    async function send(id, ans, parts) {
+        var n = Math.ceil(ans.text.length / ans.chunk) || 1;
+        for (var k = 0; k < parts.length; k++) {
+            var i = parts[k];
+            if (!(i >= 0 && i < n)) continue;
+            var t = "ASB1|" + id + "|" + i + "/" + n + "|" + ans.text.slice(i * ans.chunk, (i + 1) * ans.chunk);
+            if (document.title === t) { title("ASB1|" + id + "|s|again"); await sleep(ans.delay); }
+            title(t);
+            await sleep(ans.delay);
+        }
+    }
+
+    async function handle(q) {
+        if (!q) return;
+        var id = Number(q.id) || 0;
+        if (q.bad) { title("ASB1|0|e|bad_request_" + oneLine(q.bad)); return; }
+        try {
+            if (q.cmd === "builds") {
+                title("ASB1|" + id + "|s|fetching");
+                var started = Date.now();
+                var res = await fetch(DATA_URL + "?t=" + started, { cache: "no-store" });
+                if (!res.ok) { title("ASB1|" + id + "|e|http_" + res.status); return; }
+                var text = noSpace(JSON.stringify(JSON.parse(await res.text())));
+                var chunk = Math.min(MAX_CHUNK, Math.max(500, Number(q.chunk) || MAX_CHUNK));
+                var delay = Math.min(500, Math.max(0, Number(q.delay) || DEFAULT_DELAY));
+                var ans = answers[id] = { text: text, chunk: chunk, delay: delay };
+                title("ASB1|" + id + "|h|" + text.length + "_" + (Date.now() - started));
+                await sleep(delay);
+                var n = Math.ceil(text.length / chunk) || 1, all = [];
+                for (var i = 0; i < n; i++) all.push(i);
+                await send(id, ans, all);
+            } else if (q.cmd === "resend") {
+                var prev = answers[Number(q.of)];
+                if (!prev) { title("ASB1|" + id + "|e|unknown_answer_" + oneLine(q.of)); return; }
+                await send(Number(q.of), prev, Array.isArray(q.parts) ? q.parts : []);
+            } else {
+                title("ASB1|" + id + "|e|unknown_cmd_" + oneLine(q.cmd));
+            }
+        } catch (e) {
+            title("ASB1|" + id + "|e|" + oneLine(e));
+        }
+    }
+
+    function onRequest() {
+        var q = parse();
+        busy = busy.then(function () { return handle(q); });
+    }
+    window.addEventListener("hashchange", onRequest);
+    onRequest();
+})();
+</script>
+</body>
+</html>

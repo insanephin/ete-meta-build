@@ -23,8 +23,12 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
       - name: Run tests
-        run: node --test tests/
+        run: node --test "tests/*.test.js"
 
       - name: Check compiled files match mod/src
         run: python3 -I tools/package.py --check

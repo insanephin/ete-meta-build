@@ -8,6 +8,9 @@ var ASB = (function () {
     var NO_LOAD_AFTER = 300;
     var RESULT_GRACE = 250;
     var SETTLE = 150;
+    var TEXT_SETTLE = 50;
+    var MAX_REFRESH = 3;
+    var STALE_CHECK = 0.5;
     var STATUS_HOLD = 4;
     var BUSY_MAX = 12;
     var DISMISS_AFTER = 3;
@@ -21,6 +24,7 @@ var ASB = (function () {
         "animation-name: RotateIcon; animation-duration: 2s; animation-timing-function: linear; animation-iteration-count: infinite;";
     var TEXT_STYLE = "horizontal-align: center; font-family: oracle; font-size: 22px; font-weight: medium; color: #FFEFD7;";
     var HINT_STYLE = "horizontal-align: center; margin-top: 10px; font-size: 15px; color: #FFEFD7b0;";
+    var OTHER_HERO_MSG = "현재 플레이 중인 영웅의 빌드만 미리보기·적용할 수 있습니다.";
 
     var data = (typeof ASB_BAKED !== "undefined") ? ASB_BAKED : null;
     var currentHero = null;
@@ -33,6 +37,8 @@ var ASB = (function () {
     var rowById = {};
     var previewRow = null;
     var searchDirty = false;
+    var runStarted = 0;
+    var shownResult = { id: null, key: null };
 
     function log(msg) { $.Msg("[ASB] " + msg); }
     function root() { return $.GetContextPanel(); }
@@ -111,7 +117,7 @@ var ASB = (function () {
             $.CreatePanel("Label", ov.FindChildTraverse("AsbBusyBox"), "", { style: HINT_STYLE, text: "클릭하면 닫기" });
         });
         $.Schedule(BUSY_MAX, function () {
-            if (token === busyToken && busy) cancelRun("시간이 초과되어 작업을 취소했습니다.");
+            if (token === busyToken && busy) { log("busy timeout"); cancelRun("시간이 초과되어 작업을 취소했습니다."); }
         });
     }
 
@@ -195,7 +201,7 @@ var ASB = (function () {
         rowById = {};
         previewRow = null;
         if (currentHero && h.hero !== currentHero) {
-            label(list, "AsbWarn", "현재 플레이 중인 영웅의 빌드만 미리보기·적용할 수 있습니다.");
+            label(list, "AsbWarn", OTHER_HERO_MSG);
         }
         h.builds.forEach(function (b) {
             var row = $.CreatePanel("Panel", list, "", { hittest: "true" });
@@ -241,9 +247,13 @@ var ASB = (function () {
         });
     }
 
-    function detailsShows(id) {
+    function detailsId() {
         var labels = find("BuildDetails").FindChildrenWithClassTraverse("BuildID");
-        return labels.length > 0 && labels[0].text.indexOf(String(id)) >= 0;
+        return labels.length ? labels[0].text : "";
+    }
+
+    function detailsShows(id) {
+        return detailsId().indexOf(String(id)) >= 0;
     }
 
     function clearSearch() {
@@ -253,6 +263,21 @@ var ASB = (function () {
         activate(find("ClearSearchButton"));
     }
 
+    function snapshot(id, item) {
+        var entry = find("SearchTextEntry");
+        return "id=" + id + " entry=" + (entry ? entry.text : "-") +
+            " public=" + root().BHasClass("ShowPublicBuilds") + " loading=" + root().BHasClass("BuildsLoading") +
+            " results=" + visibleResults().length + " details=" + (detailsId() || "-") +
+            (item ? " item=" + (item.IsValid() ? ["Selected", "Favorite", "HidePublic", "ActiveBuild"].filter(function (c) {
+                return item.BHasClass(c);
+            }).join(",") : "invalid") : "");
+    }
+
+    function fail(where, id, item, msg) {
+        log(where + " " + snapshot(id, item) + " t=" + (now() - runStarted) + "ms");
+        return msg;
+    }
+
     function resultKey(items) {
         return items.map(function (p) {
             var names = p.FindChildrenWithClassTraverse("BuildName");
@@ -260,33 +285,42 @@ var ASB = (function () {
         }).join("\n");
     }
 
-    function search(viaTab, onDone) {
+    function search(id, onDone) {
         var before = resultKey(visibleResults());
-        var started = now(), sawLoading = false, nudged = false, settledAt = 0;
-        if (viaTab) {
-            suppressHideUntil = now() + 1000;
-            activate(find("AsbTabPublicBuilds"));
-        } else {
+        var staleKey = shownResult.id !== id && shownResult.key === before ? before : null;
+        var started = now(), sawLoading = false, settledAt = 0, refreshes = 0, lastRefresh = 0;
+        function refresh() {
+            refreshes++;
+            lastRefresh = now();
+            sawLoading = false;
+            settledAt = 0;
             activate(find("RefreshButton"));
         }
         waitFor(function () {
-            if (root().BHasClass("BuildsLoading")) { sawLoading = true; settledAt = 0; return false; }
-            var items = visibleResults();
-            var elapsed = now() - started;
-            if (!sawLoading && resultKey(items) === before) {
-                if (!nudged && elapsed > NO_LOAD_AFTER) {
-                    nudged = true;
-                    activate(find("RefreshButton"));
-                }
+            if (!refreshes) {
+                if (now() - started >= TEXT_SETTLE) refresh();
                 return false;
             }
-            if (!sawLoading && elapsed < RESULT_GRACE) return false;
-            if (items.length === 1) return true;
-            if (items.length === 0 && !sawLoading) return false;
+            if (root().BHasClass("BuildsLoading")) { sawLoading = true; settledAt = 0; return false; }
+            var items = visibleResults();
+            if (!sawLoading) {
+                var since = now() - lastRefresh;
+                if (since < RESULT_GRACE) return false;
+                if (items.length === 0 || resultKey(items) === before) {
+                    if (since < NO_LOAD_AFTER) return false;
+                    if (refreshes < MAX_REFRESH) { refresh(); return false; }
+                }
+            }
+            if (items.length === 1) return resultKey(items) !== staleKey;
             if (!settledAt) settledAt = now();
-            return now() - settledAt > SETTLE;
-        }, SEARCH_TIMEOUT, function () {
-            onDone(visibleResults());
+            if (now() - settledAt <= SETTLE) return false;
+            if (items.length === 0 && refreshes < MAX_REFRESH) { refresh(); return false; }
+            return true;
+        }, SEARCH_TIMEOUT, function (ok) {
+            var items = visibleResults();
+            if (!ok) log("search timeout refreshes=" + refreshes + " stale=" + (staleKey !== null) + " " + snapshot(id));
+            shownResult = items.length === 1 ? { id: id, key: resultKey(items) } : { id: null, key: null };
+            onDone(items);
         });
     }
 
@@ -307,36 +341,49 @@ var ASB = (function () {
         });
     }
 
-    function alreadyShown(id) {
+    function shownItem(id) {
         var entry = find("SearchTextEntry");
-        return entry && entry.text === String(id) && root().BHasClass("ShowPublicBuilds") &&
-            !root().BHasClass("BuildsLoading") && visibleResults().length === 1 && detailsShows(id);
+        if (!entry || entry.text !== String(id) || !root().BHasClass("ShowPublicBuilds") ||
+            root().BHasClass("BuildsLoading")) return null;
+        var items = visibleResults();
+        if (items.length !== 1 || shownResult.id !== id || shownResult.key !== resultKey(items)) return null;
+        return items[0];
     }
 
     function startSearch(id, onDone) {
         searchDirty = true;
-        find("SearchTextEntry").text = String(id);
-        search(!root().BHasClass("ShowPublicBuilds"), onDone);
+        function go() {
+            find("SearchTextEntry").text = String(id);
+            search(id, onDone);
+        }
+        if (root().BHasClass("ShowPublicBuilds")) { go(); return; }
+        suppressHideUntil = now() + 1000;
+        activate(find("AsbTabPublicBuilds"));
+        waitFor(function () { return root().BHasClass("ShowPublicBuilds"); }, SELECT_TIMEOUT, function (ok) {
+            if (!ok) log("public tab not shown");
+            go();
+        });
     }
 
     function run(hero, id, action) {
         if (busy) return;
         if (currentHero && hero.hero !== currentHero) {
-            setStatus("현재 플레이 중인 영웅의 빌드만 미리보기·적용할 수 있습니다.");
+            setStatus(OTHER_HERO_MSG);
             return;
         }
         if (!find("SearchTextEntry")) { setStatus("검색창을 찾지 못했습니다."); return; }
 
         busy = true;
         activeRun++;
-        if (action === previewBuild) {
-            markPreview(null);
-            setStatus("빌드 " + id + " 불러오는 중…");
-        } else showBusy(action === useBuild ? "빌드 " + id + " 적용 중…" : "빌드 " + id + " 즐겨찾기 추가 중…");
+        runStarted = now();
+        if (action === useBuild) showBusy("빌드 " + id + " 적용 중…");
+        else setStatus("빌드 " + id + (action === previewBuild ? " 불러오는 중…" : " 즐겨찾기 추가 중…"));
+        if (action === previewBuild) markPreview(null);
         var retried = false;
 
-        if (alreadyShown(id)) {
-            action(id, visibleResults()[0], function (cb) { cb(true); });
+        var shown = shownItem(id);
+        if (shown && (action === favoriteBuild || detailsShows(id))) {
+            action(id, shown, function (cb) { cb(true); });
             return;
         }
         startSearch(id, pick);
@@ -351,15 +398,15 @@ var ASB = (function () {
         function pick(items) {
             if (items.length !== 1) {
                 if (items.length > 1 && retry()) return;
-                endRun(items.length === 0
+                endRun(fail("search", id, null, items.length === 0
                     ? "빌드 " + id + "을(를) 찾지 못했습니다. (삭제되었거나 다른 영웅의 빌드)"
-                    : "빌드 " + id + " 검색 결과가 " + items.length + "개라 중단했습니다.");
+                    : "빌드 " + id + " 검색 결과가 " + items.length + "개라 중단했습니다."));
                 return;
             }
             var item = items[0];
             action(id, item, function (cb) {
                 selectAndVerify(id, item, function (ok) {
-                    if (!ok && action !== favoriteBuild && retry()) return;
+                    if (!ok && retry()) return;
                     cb(ok);
                 });
             });
@@ -375,18 +422,18 @@ var ASB = (function () {
     function previewBuild(id, item, verify) {
         verify(function (ok) {
             markPreview(ok ? rowById[id] : null);
-            endRun(ok ? "빌드 " + id + " 미리보기" : "빌드 " + id + " 확인 실패", ok && root().BHasClass("AsbShowCommunity"));
+            endRun(ok ? "빌드 " + id + " 미리보기" : fail("preview", id, item, "빌드 " + id + " 확인 실패"), ok && root().BHasClass("AsbShowCommunity"));
         });
     }
 
     function useBuild(id, item, verify) {
         verify(function (ok) {
-            if (!ok) { endRun("빌드 " + id + " 확인 실패 — 적용하지 않았습니다."); return; }
+            if (!ok) { endRun(fail("use", id, item, "빌드 " + id + " 확인 실패 — 적용하지 않았습니다.")); return; }
             if (!item.BHasClass("ActiveBuild")) {
                 var btn = item.FindChildrenWithClassTraverse("Small").filter(function (p) {
                     return p.paneltype === "CitadelButton";
                 })[0];
-                if (!activate(btn)) { endRun("빌드 사용 버튼을 찾지 못했습니다."); return; }
+                if (!activate(btn)) { endRun(fail("use button", id, item, "빌드 사용 버튼을 찾지 못했습니다.")); return; }
             }
             endRun(null);
             var popup = ancestor("PopupBuildBrowser");
@@ -394,25 +441,22 @@ var ASB = (function () {
         });
     }
 
-    function favoriteBuild(id, item, verify) {
-        if (item.BHasClass("Favorite")) {
-            verify(function (ok) {
-                endRun(ok ? "빌드 " + id + "은(는) 이미 즐겨찾기에 있습니다." : "빌드 " + id + " 확인 실패");
-            });
+    function favoriteBuild(id, item) {
+        var keep = detailsShows(id) && root().BHasClass("AsbShowCommunity");
+        if (!item.BHasClass("Favorite")) { clickFavorite(id, item, keep); return; }
+        waitFor(function () { return !item.IsValid() || !item.BHasClass("Favorite"); }, STALE_CHECK, function (cleared) {
+            if (cleared && item.IsValid()) clickFavorite(id, item, keep);
+            else endRun("빌드 " + id + "은(는) 이미 즐겨찾기에 있습니다.", keep);
+        });
+    }
+
+    function clickFavorite(id, item, keep) {
+        if (!activate(item.FindChildTraverse("FavoriteIcon"))) {
+            endRun(fail("favorite icon", id, item, "즐겨찾기 버튼을 찾지 못했습니다."), keep);
             return;
         }
-        var star = item.FindChildTraverse("FavoriteIcon");
-        activate(star);
-        waitFor(function () { return item.BHasClass("Favorite"); }, FAVORITE_TIMEOUT, function (fav) {
-            if (!fav) { endRun("빌드 " + id + " 즐겨찾기 실패"); return; }
-            verify(function (ok) {
-                if (!ok) {
-                    activate(star);
-                    endRun("빌드 " + id + " 확인 실패 — 즐겨찾기를 취소했습니다.");
-                    return;
-                }
-                endRun("빌드 " + id + " 즐겨찾기에 추가했습니다. (내 빌드 탭)");
-            });
+        waitFor(function () { return item.BHasClass("Favorite"); }, FAVORITE_TIMEOUT, function (ok) {
+            endRun(ok ? "빌드 " + id + " 즐겨찾기에 추가했습니다. (내 빌드 탭)" : fail("favorite", id, item, "빌드 " + id + " 즐겨찾기 실패"), keep);
         });
     }
 

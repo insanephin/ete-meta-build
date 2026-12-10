@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "post_updated": "2026-12-09",
+ "post_updated": "2026-12-10",
  "heroes": [
   {
    "hero": "hero_atlas",
@@ -10,12 +10,12 @@
    "builds": [
     {
      "id": 748747,
-     "name": "Buff Enjoyers lystic EU 빌드",
+     "name": "Buff Enjoyers lystic EU",
      "extra": false
     },
     {
      "id": 783027,
-     "name": "OT Adam OCE 빌드",
+     "name": "OT Adam OCE",
      "extra": false
     }
    ],
@@ -29,12 +29,17 @@
    "builds": [
     {
      "id": 467779,
-     "name": "Leviathan ABL EU 빌드",
+     "name": "Leviathan ABL EU",
+     "extra": false
+    },
+    {
+     "id": 774123,
+     "name": "AUSKR Fragmaz OCE",
      "extra": false
     },
     {
      "id": 1006444,
-     "name": "C9 Average NA 빌드",
+     "name": "C9 average NA",
      "extra": false
     }
    ],
@@ -47,22 +52,22 @@
    "name_en": "Baba",
    "builds": [
     {
-     "id": 861468,
-     "name": "Buff Enjoyers LIGHTBRINGER EU 빌드",
+     "id": 1055799,
+     "name": "OT fletch OCE(L-R)",
      "extra": false
     },
     {
-     "id": 930889,
-     "name": "C9 Lomein NA 빌드",
+     "id": 965556,
+     "name": "Pig8 Egg Man CN(심화)",
      "extra": false
     },
     {
      "id": 859407,
-     "name": "전 Pulsar crayon NA 빌드(건)",
+     "name": "전 Pulsar crayon NA(건)",
      "extra": true
     }
    ],
-   "note": null
+   "note": "Egg Man 빌드를 L-R 빌드로 수정한 게 fletch 빌드입니다. L-R로 사용하실 거면 fletch 빌드, 심화 버전을 사용하실 거면 Egg Man 빌드를 사용하시면 될 것 같습니다."
   },
   {
    "hero": "hero_bebop",
@@ -71,13 +76,13 @@
    "name_en": "Bebop",
    "builds": [
     {
-     "id": 743470,
-     "name": "전 Pulsar Teru KR 빌드(스피릿+탱)",
+     "id": 743471,
+     "name": "전 Pulsar Teru KR(건+탱)",
      "extra": false
     },
     {
-     "id": 743471,
-     "name": "전 Pulsar Teru KR 빌드(건+탱)",
+     "id": 743470,
+     "name": "전 Pulsar Teru KR(스피릿+탱)",
      "extra": false
     }
    ],
@@ -91,12 +96,12 @@
    "builds": [
     {
      "id": 696713,
-     "name": "OT Adam OCE 빌드",
+     "name": "OT Adam OCE",
      "extra": false
     },
     {
      "id": 613001,
-     "name": "전 Pulsar crayon NA 빌드",
+     "name": "전 Pulsar crayon NA",
      "extra": false
     }
    ],
@@ -109,18 +114,18 @@
    "name_en": "Calico",
    "builds": [
     {
-     "id": 743467,
-     "name": "전 Pulsar Teru KR 빌드",
+     "id": 697858,
+     "name": "AUSKR Fragmaz OCE(스피릿)",
      "extra": false
     },
     {
      "id": 340342,
-     "name": "Leviathan ABL EU 빌드(2스 선마)",
+     "name": "Leviathan ABL EU(펀치)",
      "extra": false
     },
     {
      "id": 999113,
-     "name": "Buff Enjoyers vraic EU 빌드(건)",
+     "name": "Buff Enjoyers vraic EU(건)",
      "extra": true
     }
    ],
@@ -134,12 +139,12 @@
    "builds": [
     {
      "id": 814860,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
      "id": 470300,
-     "name": "전 AUSKR DiscoVirtuoso OCE 빌드",
+     "name": "Glorp Stone DiscoVirtuoso OCE",
      "extra": false
     }
    ],
@@ -152,13 +157,13 @@
    "name_en": "Deadman Danny",
    "builds": [
     {
-     "id": 997725,
-     "name": "전 YFP LordNM NA 빌드",
+     "id": 1046513,
+     "name": "Kastalia zxcbobi EU",
      "extra": false
     },
     {
-     "id": 895206,
-     "name": "Buff Enjoyers LIGHTBRINGER EU 빌드",
+     "id": 997725,
+     "name": "전 YFP LordNM NA",
      "extra": false
     }
    ],
@@ -172,16 +177,21 @@
    "builds": [
     {
      "id": 475657,
-     "name": "Leviathan ABL EU 빌드",
+     "name": "Leviathan ABL EU",
+     "extra": false
+    },
+    {
+     "id": 1052350,
+     "name": "C9 Zeno NA",
      "extra": false
     },
     {
      "id": 610355,
-     "name": "joechuck NA 빌드(납치)",
+     "name": "joechuck NA(납치)",
      "extra": true
     }
    ],
-   "note": "ABL 빌드 같은 경우에는 베이스는 건인데 할로우 포인트까지 구매하고 건을 더 갈지 스피릿을 갈지 정하시면 될 것 같습니다."
+   "note": null
   },
   {
    "hero": "hero_drifter",
@@ -191,12 +201,17 @@
    "builds": [
     {
      "id": 743474,
-     "name": "전 Pulsar Teru KR 빌드",
+     "name": "전 Pulsar Teru KR",
+     "extra": false
+    },
+    {
+     "id": 746795,
+     "name": "New Legacy adofan11 NA",
      "extra": false
     },
     {
      "id": 371055,
-     "name": "Leviathan ABL EU 빌드(펀치)",
+     "name": "Leviathan ABL EU(펀치)",
      "extra": false
     }
    ],
@@ -210,12 +225,12 @@
    "builds": [
     {
      "id": 782979,
-     "name": "전 Abrahams saintmxsm EU 빌드",
+     "name": "전 Abrahams saintmxsm EU",
      "extra": false
     },
     {
-     "id": 770870,
-     "name": "YFP zirbzy NA 빌드",
+     "id": 384276,
+     "name": "C9 JonJon NA(건)",
      "extra": false
     }
    ],
@@ -229,12 +244,12 @@
    "builds": [
     {
      "id": 930338,
-     "name": "New Legacy eido NA 빌드",
+     "name": "New Legacy eido NA",
      "extra": false
     },
     {
      "id": 546331,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     }
    ],
@@ -247,8 +262,13 @@
    "name_en": "Grey Talon",
    "builds": [
     {
+     "id": 648768,
+     "name": "AUSKR Fragmaz OCE",
+     "extra": false
+    },
+    {
      "id": 949996,
-     "name": "Leviathan ABL EU 빌드",
+     "name": "Leviathan ABL EU",
      "extra": false
     }
    ],
@@ -266,8 +286,13 @@
      "extra": false
     },
     {
-     "id": 1010367,
-     "name": "Buff Enjoyers Zerggy EU 빌드",
+     "id": 514170,
+     "name": "Kastalia oses EU",
+     "extra": false
+    },
+    {
+     "id": 211035,
+     "name": "New Legacy Parzelion NA",
      "extra": false
     }
    ],
@@ -281,12 +306,12 @@
    "builds": [
     {
      "id": 322255,
-     "name": "Kastalia oses EU 빌드(스피릿)",
+     "name": "Kastalia oses EU(스피릿)",
      "extra": false
     },
     {
-     "id": 892539,
-     "name": "Leviathan ABL EU 빌드(건)",
+     "id": 1039076,
+     "name": "C9 Zeno NA(건)",
      "extra": false
     }
    ],
@@ -300,17 +325,17 @@
    "builds": [
     {
      "id": 796347,
-     "name": "Buff Enjoyers LIGHTBRINGER EU 빌드",
+     "name": "Buff Enjoyers LIGHTBRINGER EU",
      "extra": false
     },
     {
      "id": 806264,
-     "name": "Leviathan ABL EU 빌드",
+     "name": "Leviathan ABL EU",
      "extra": false
     },
     {
      "id": 822975,
-     "name": "Leviathan Together EU 빌드",
+     "name": "Leviathan Together EU",
      "extra": false
     }
    ],
@@ -323,13 +348,18 @@
    "name_en": "Ivy",
    "builds": [
     {
-     "id": 930612,
-     "name": "전 Melee Creeps birdee NA 빌드(스피릿)",
+     "id": 816348,
+     "name": "Kastalia oses EU(건)",
      "extra": false
     },
     {
-     "id": 816348,
-     "name": "Kastalia oses EU 빌드(건)",
+     "id": 930612,
+     "name": "전 Melee Creeps birdee NA(서폿)",
+     "extra": false
+    },
+    {
+     "id": 743479,
+     "name": "전 Pulsar Teru KR(스피릿)",
      "extra": false
     }
    ],
@@ -343,7 +373,7 @@
    "builds": [
     {
      "id": 1019904,
-     "name": "전 Pulsar Teru KR 빌드",
+     "name": "전 Pulsar Teru KR",
      "extra": false
     }
    ],
@@ -357,12 +387,12 @@
    "builds": [
     {
      "id": 749269,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
      "id": 972411,
-     "name": "전 Pulsar crayon NA 빌드",
+     "name": "전 Pulsar crayon NA",
      "extra": false
     }
    ],
@@ -376,12 +406,12 @@
    "builds": [
     {
      "id": 335499,
-     "name": "Kastalia oses EU 빌드(건)",
+     "name": "Kastalia oses EU(건)",
      "extra": false
     },
     {
      "id": 860579,
-     "name": "전 YFP LordNM NA 빌드(스피릿)",
+     "name": "전 YFP LordNM NA(스피릿)",
      "extra": false
     }
    ],
@@ -394,13 +424,13 @@
    "name_en": "McGinnis",
    "builds": [
     {
-     "id": 981244,
-     "name": "Kastalia oses EU 빌드(건)",
+     "id": 747646,
+     "name": "Kastalia oses EU(건)",
      "extra": false
     },
     {
      "id": 594863,
-     "name": "전 Melee Creeps birdee NA 빌드(스피릿)",
+     "name": "전 Melee Creeps birdee NA(스피릿)",
      "extra": true
     }
    ],
@@ -414,12 +444,12 @@
    "builds": [
     {
      "id": 752534,
-     "name": "Buff Enjoyers cosmetical EU 빌드",
+     "name": "Buff Enjoyers cosmetical EU",
      "extra": false
     },
     {
      "id": 832489,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     }
    ],
@@ -433,12 +463,12 @@
    "builds": [
     {
      "id": 377734,
-     "name": "AUSKR FaxFox KR 빌드",
+     "name": "AUSKR FaxFox KR",
      "extra": false
     },
     {
      "id": 492664,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     }
    ],
@@ -452,11 +482,16 @@
    "builds": [
     {
      "id": 950973,
-     "name": "전 Pulsar Teru KR 빌드",
+     "name": "전 Pulsar Teru KR",
+     "extra": false
+    },
+    {
+     "id": 736080,
+     "name": "AUSKR Bischu KR(심화)",
      "extra": false
     }
    ],
-   "note": null
+   "note": "Bischu 님이 L-R 빌드 만드시면 대체 하겠습니다."
   },
   {
    "hero": "hero_nurse",
@@ -466,7 +501,7 @@
    "builds": [
     {
      "id": 918852,
-     "name": "전 Pulsar Teru KR 빌드",
+     "name": "전 Pulsar Teru KR",
      "extra": false
     }
    ],
@@ -480,7 +515,7 @@
    "builds": [
     {
      "id": 743483,
-     "name": "전 Pulsar Teru KR 빌드",
+     "name": "전 Pulsar Teru KR",
      "extra": false
     }
    ],
@@ -494,16 +529,16 @@
    "builds": [
     {
      "id": 743484,
-     "name": "전 Pulsar Teru KR 빌드(폭탄)",
+     "name": "전 Pulsar Teru KR(폭탄)",
      "extra": false
     },
     {
      "id": 770585,
-     "name": "전 Pulsar Teru KR 빌드(카빈)",
+     "name": "전 Pulsar Teru KR(카빈)",
      "extra": false
     }
    ],
-   "note": null
+   "note": "저 같은 경우는 상대에 물몸이 많으면 카빈, 뚜벅이들이나 앞라인이 많으면 폭탄 빌드로 갑니다.\n폭탄 빌드는 돈이 좀 필요하지만, 파밍이 빠른 편이라 사이드를 먹으면서 플레이하시면 좋습니다."
   },
   {
    "hero": "hero_synth",
@@ -513,17 +548,17 @@
    "builds": [
     {
      "id": 835170,
-     "name": "AUSKR FaxFox KR 빌드",
+     "name": "AUSKR FaxFox KR",
      "extra": false
     },
     {
      "id": 718792,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
      "id": 745642,
-     "name": "Buff Enjoyers cosmetical EU 빌드",
+     "name": "Buff Enjoyers cosmetical EU",
      "extra": false
     }
    ],
@@ -537,12 +572,12 @@
    "builds": [
     {
      "id": 841603,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
      "id": 967795,
-     "name": "Buff Enjoyers LIGHTBRINGER EU 빌드(탱)",
+     "name": "Buff Enjoyers LIGHTBRINGER EU(탱)",
      "extra": true
     }
    ],
@@ -556,7 +591,7 @@
    "builds": [
     {
      "id": 743485,
-     "name": "전 Pulsar Teru KR 빌드",
+     "name": "전 Pulsar Teru KR",
      "extra": false
     }
    ],
@@ -569,13 +604,18 @@
    "name_en": "Seven",
    "builds": [
     {
+     "id": 985834,
+     "name": "C9 JonJon NA",
+     "extra": false
+    },
+    {
      "id": 378177,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
      "id": 242723,
-     "name": "New Legacy Parzelion NA 빌드",
+     "name": "New Legacy Parzelion NA",
      "extra": false
     }
    ],
@@ -589,17 +629,17 @@
    "builds": [
     {
      "id": 879365,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU(건)",
      "extra": false
     },
     {
      "id": 369681,
-     "name": "New Legacy dew NA 빌드",
+     "name": "New Legacy dew NA(건)",
      "extra": false
     },
     {
      "id": 521196,
-     "name": "전 Pulsar crayon NA 빌드(스피릿)",
+     "name": "전 Pulsar crayon NA(스피릿)",
      "extra": false
     }
    ],
@@ -613,12 +653,12 @@
    "builds": [
     {
      "id": 789921,
-     "name": "Buff Enjoyers hoot EU 빌드",
+     "name": "Buff Enjoyers hoot EU",
      "extra": false
     },
     {
      "id": 997877,
-     "name": "전 YFP LordNM NA 빌드",
+     "name": "전 YFP LordNM NA",
      "extra": false
     }
    ],
@@ -632,12 +672,12 @@
    "builds": [
     {
      "id": 743487,
-     "name": "전 Pulsar Teru KR 빌드(궁+유틸)",
+     "name": "전 Pulsar Teru KR(궁+유틸)",
      "extra": false
     },
     {
      "id": 668231,
-     "name": "Kastalia oses EU 빌드(스피릿+1스)",
+     "name": "Kastalia oses EU(스피릿+1스)",
      "extra": true
     }
    ],
@@ -650,18 +690,13 @@
    "name_en": "Solomon",
    "builds": [
     {
+     "id": 1042010,
+     "name": "솔로몬 장인 lay NA",
+     "extra": false
+    },
+    {
      "id": 924417,
-     "name": "Leviathan Dimov EU 빌드",
-     "extra": false
-    },
-    {
-     "id": 872540,
-     "name": "Kastalia oses EU 빌드",
-     "extra": false
-    },
-    {
-     "id": 894951,
-     "name": "Abrahams saintmxsm EU 빌드",
+     "name": "Leviathan Dimov EU",
      "extra": false
     }
    ],
@@ -675,16 +710,16 @@
    "builds": [
     {
      "id": 905815,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
      "id": 1018891,
-     "name": "Leviathan sanya_sniper EU 빌드",
+     "name": "Leviathan sanya_sniper EU",
      "extra": false
     }
    ],
-   "note": "최근 스크림과 대회에서 펀치 베네터를 많이 하고 있습니다. 초중반에 교전도 쌔고 그린 아이템을 많이 챙겨서 후반엔 쉬브, 실버처럼 서브 앞라인 느낌으로 사용하고 있습니다."
+   "note": "최근 스크림과 대회에서 펀치 베네터를 많이 하고 있습니다. 초중반에 교전도 쌔고 그린 아이템을 많이 챙겨서 후반엔 쉬브, 실버처럼 서브 앞라인 느낌으로 사용하고 있습니다. 랭크에서는 빌드와 같이 후반에 건+탱으로 가시면 될 것 같습니다."
   },
   {
    "hero": "hero_frank",
@@ -694,13 +729,13 @@
    "builds": [
     {
      "id": 411712,
-     "name": "빅터 장인 RawDawger NA 빌드(스피릿)",
+     "name": "빅터 장인 RawDawger NA(스피릿)",
      "extra": false
     },
     {
      "id": 644363,
-     "name": "Situation NA 빌드(건)",
-     "extra": false
+     "name": "Situation NA(건)",
+     "extra": true
     }
    ],
    "note": null
@@ -712,13 +747,13 @@
    "name_en": "Vindicta",
    "builds": [
     {
-     "id": 743488,
-     "name": "전 Pulsar Teru KR 빌드(건)",
+     "id": 1040001,
+     "name": "Leviathan ABL EU(스피릿)",
      "extra": false
     },
     {
-     "id": 1040001,
-     "name": "Leviathan ABL EU 빌드(스피릿)",
+     "id": 743488,
+     "name": "전 Pulsar Teru KR(건)",
      "extra": false
     }
    ],
@@ -731,18 +766,18 @@
    "name_en": "Violet",
    "builds": [
     {
-     "id": 979585,
-     "name": "Leviathan Dimov EU 빌드",
+     "id": 897240,
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
      "id": 906903,
-     "name": "Leviathan ABL EU 빌드",
+     "name": "Leviathan ABL EU",
      "extra": false
     },
     {
      "id": 902738,
-     "name": "New Legacy eido NA 빌드",
+     "name": "New Legacy eido NA",
      "extra": false
     }
    ],
@@ -756,12 +791,12 @@
    "builds": [
     {
      "id": 861807,
-     "name": "YFP Goober NA 빌드",
+     "name": "YFP Goober NA",
      "extra": false
     },
     {
      "id": 998642,
-     "name": "Buff Enjoyers hoot EU 빌드",
+     "name": "Buff Enjoyers hoot EU",
      "extra": false
     }
    ],
@@ -775,7 +810,7 @@
    "builds": [
     {
      "id": 248883,
-     "name": "AUSKR FaxFox KR 빌드",
+     "name": "AUSKR FaxFox KR",
      "extra": false
     }
    ],
@@ -789,12 +824,17 @@
    "builds": [
     {
      "id": 383481,
-     "name": "AUSKR FaxFox KR 빌드",
+     "name": "AUSKR FaxFox KR",
      "extra": false
     },
     {
      "id": 357243,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
+     "extra": false
+    },
+    {
+     "id": 783652,
+     "name": "전 Pulsar crayon NA",
      "extra": false
     }
    ],
@@ -808,12 +848,12 @@
    "builds": [
     {
      "id": 341736,
-     "name": "Kastalia oses EU 빌드",
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
-     "id": 977677,
-     "name": "Buff Enjoyers cosmetical EU 빌드",
+     "id": 1014256,
+     "name": "전 YFP LordNM NA",
      "extra": false
     }
    ],
@@ -827,12 +867,12 @@
    "builds": [
     {
      "id": 720681,
-     "name": "Leviathan ABL EU 빌드",
+     "name": "Leviathan ABL EU",
      "extra": false
     },
     {
      "id": 950428,
-     "name": "New Legacy dew NA 빌드",
+     "name": "New Legacy dew NA",
      "extra": false
     }
    ],

@@ -100,3 +100,20 @@ test("live data during a run is applied after the run", async () => {
     assert.ok(s.heroNames().includes("새영웅"), "applied once the run ended");
     assert.equal(s.status(), "업데이트 2026-12-20");
 });
+
+test("extra builds carry a 번외 badge and keep the data order", () => {
+    const d = fixtureData();
+    d.heroes[0].builds = [
+        { id: 1, name: "번외 A", extra: true },
+        { id: 2, name: "메타 A", extra: false },
+    ];
+    const s = setup({ baked: d, fetch: async () => ({ ok: false, status: 404, text: async () => "" }) });
+    s.ASB.Init();
+    s.heroButton(d.heroes[0].name_ko).activate();
+    const rows = s.env.context.FindChildTraverse("AsbBuildList").FindChildrenWithClassTraverse("AsbBuildRow");
+    const shown = rows.map((r) => {
+        const badge = r.FindChildrenWithClassTraverse("AsbExtraBadge");
+        return (badge.length ? "[" + badge[0].text + "] " : "") + r.FindChildrenWithClassTraverse("AsbBuildName")[0].text;
+    });
+    assert.deepEqual(shown, ["[번외] 번외 A", "메타 A"]);
+});

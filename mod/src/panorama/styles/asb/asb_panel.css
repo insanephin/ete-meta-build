@@ -189,6 +189,24 @@ CitadelHeroBuildsSelector .AsbBuildInfo
 	vertical-align: center;
 }
 
+CitadelHeroBuildsSelector .AsbBuildTitle
+{
+	width: 100%;
+	flow-children: right;
+}
+
+CitadelHeroBuildsSelector .AsbExtraBadge
+{
+	vertical-align: center;
+	margin-right: 8px;
+	padding: 1px 6px 0px 6px;
+	border: 1px solid #f0a63c70;
+	border-radius: 3px;
+	font-size: 13px;
+	font-weight: semi-bold;
+	color: #f0a63cb0;
+}
+
 CitadelHeroBuildsSelector .AsbBuildName
 {
 	font-family: oracle;

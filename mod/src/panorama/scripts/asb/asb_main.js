@@ -229,8 +229,11 @@ var ASB = (function () {
             var info = $.CreatePanel("Button", row, "");
             info.AddClass("AsbBuildInfo");
             info.SetPanelEvent("onactivate", function () { run(h, b.id, previewBuild); });
-            label(info, "AsbBuildName", b.name || "빌드 " + b.id);
-            label(info, "AsbBuildMeta", "빌드ID " + b.id + (b.extra ? "  ·  번외" : ""));
+            var title = $.CreatePanel("Panel", info, "");
+            title.AddClass("AsbBuildTitle");
+            if (b.extra) label(title, "AsbExtraBadge", "번외");
+            label(title, "AsbBuildName", b.name || "빌드 " + b.id);
+            label(info, "AsbBuildMeta", "빌드ID " + b.id);
             gameButton(row, "AsbAction Small Fill", "사용", function () { run(h, b.id, useBuild); });
             gameButton(row, "AsbAction Small", "즐겨찾기", function () { run(h, b.id, favoriteBuild); });
         });

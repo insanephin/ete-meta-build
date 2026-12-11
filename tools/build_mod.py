@@ -19,17 +19,16 @@ def bake(content_dir):
         f.write(package.data_js(data))
 
 
-def compile_sources(cs2_root):
+def compile_addon(cs2_root, addon, stage):
     rc = os.path.join(cs2_root, "game", "bin", "win64", "resourcecompiler.exe")
     if not os.path.isfile(rc):
         raise SystemExit(f"resourcecompiler.exe not found: {rc}\nCS2 Workshop Tools를 설치해야 합니다.")
-    content_dir = os.path.join(cs2_root, "content", "csgo_addons", ADDON)
-    game_dir = os.path.join(cs2_root, "game", "csgo_addons", ADDON)
+    content_dir = os.path.join(cs2_root, "content", "csgo_addons", addon)
+    game_dir = os.path.join(cs2_root, "game", "csgo_addons", addon)
 
     for d in (content_dir, game_dir):
         shutil.rmtree(os.path.join(d, "panorama"), ignore_errors=True)
-    shutil.copytree(os.path.join(package.SRC, "panorama"), os.path.join(content_dir, "panorama"))
-    bake(content_dir)
+    stage(content_dir)
     os.makedirs(game_dir, exist_ok=True)
 
     cmd = [rc, "-r", "-i", os.path.join(content_dir, "panorama", "*").replace("\\", "/")]
@@ -39,6 +38,13 @@ def compile_sources(cs2_root):
         print(res.stdout[-4000:], res.stderr[-4000:])
         raise SystemExit(f"resourcecompiler failed ({res.returncode})")
     return game_dir
+
+
+def compile_sources(cs2_root):
+    def stage(content_dir):
+        shutil.copytree(os.path.join(package.SRC, "panorama"), os.path.join(content_dir, "panorama"))
+        bake(content_dir)
+    return compile_addon(cs2_root, ADDON, stage)
 
 
 def save_compiled(game_dir):

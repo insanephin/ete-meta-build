@@ -151,6 +151,8 @@ test("validate follows package.load_data rules", () => {
         (d) => { d.heroes = []; },
         (d) => { d.post_updated = "12/09/2026"; },
         (d) => { delete d.heroes[0].name_ko; },
+        (d) => { d.heroes[0].name_ko = 5; },
+        (d) => { d.heroes[0].note = { text: "x" }; },
         (d) => { d.heroes[0].builds = null; },
         (d) => { d.heroes[0].builds[0].id = "748747"; },
         (d) => { d.heroes[0].builds[0].id = 1.5; },

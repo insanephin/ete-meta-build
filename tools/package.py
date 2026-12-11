@@ -96,8 +96,10 @@ def load_data():
     if not isinstance(data.get("post_updated"), str) or not DATE.match(data["post_updated"]):
         raise SystemExit(f"data/builds.json post_updated 가 YYYY-MM-DD 가 아닙니다: {data.get('post_updated')!r}")
     for h in heroes:
-        if not h.get("hero") or not h.get("name_ko") or not isinstance(h.get("builds"), list):
+        if not h.get("hero") or not isinstance(h.get("name_ko"), str) or not h["name_ko"] or not isinstance(h.get("builds"), list):
             raise SystemExit(f"data/builds.json 영웅 항목이 잘못되었습니다: {h.get('hero')!r}")
+        if h.get("note") is not None and not isinstance(h["note"], str):
+            raise SystemExit(f"data/builds.json 노트가 문자열이 아닙니다: {h['hero']!r}")
         for b in h["builds"]:
             if type(b.get("id")) is not int or not isinstance(b.get("name"), str):
                 raise SystemExit(f"data/builds.json 빌드 항목이 잘못되었습니다: {h['hero']} {b!r}")

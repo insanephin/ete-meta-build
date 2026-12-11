@@ -26,7 +26,8 @@ var ASB_LIVE = (function () {
         if (typeof d.post_updated !== "string" || !DATE.test(d.post_updated)) return "bad post_updated";
         for (var i = 0; i < d.heroes.length; i++) {
             var h = d.heroes[i];
-            if (!h || !h.hero || !h.name_ko || !Array.isArray(h.builds)) return "bad hero " + (h && h.hero);
+            if (!h || !h.hero || typeof h.name_ko !== "string" || !h.name_ko || !Array.isArray(h.builds)) return "bad hero " + (h && h.hero);
+            if (h.note != null && typeof h.note !== "string") return "bad note in " + h.hero;
             for (var j = 0; j < h.builds.length; j++) {
                 var b = h.builds[j];
                 if (!b || typeof b.id !== "number" || b.id % 1 !== 0 || typeof b.name !== "string") return "bad build in " + h.hero;
@@ -57,7 +58,7 @@ var ASB_LIVE = (function () {
         var kept = readCache(top);
         if (kept) {
             log("using data fetched " + Math.round(nowSec() - kept.at) + "s ago");
-            $.Schedule(0, function () { if (host.IsValid()) onResult({ ok: true, data: kept.data, at: kept.at, cached: true }); });
+            $.Schedule(0, function () { if (host.IsValid()) onResult({ ok: true, data: kept.data, cached: true }); });
             return;
         }
 
@@ -105,10 +106,9 @@ var ASB_LIVE = (function () {
             try { data = JSON.parse(json); } catch (e) { end({ ok: false, reason: "unreadable answer (" + e + ")" }); return; }
             var bad = validate(data);
             if (bad) { end({ ok: false, reason: bad }); return; }
-            var at = nowSec();
-            try { top.SetAttributeString(CACHE_KEY, JSON.stringify({ at: at, json: json })); } catch (e) {}
+            try { top.SetAttributeString(CACHE_KEY, JSON.stringify({ at: nowSec(), json: json })); } catch (e) {}
             log("loaded " + total + " chunks, " + json.length + " chars in " + (Date.now() - started) + "ms, post_updated " + data.post_updated);
-            end({ ok: true, data: data, at: at, cached: false });
+            end({ ok: true, data: data, cached: false });
         }
 
         function onTitle(title) {

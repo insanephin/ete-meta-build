@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "post_updated": "2026-12-10",
+ "post_updated": "2026-12-11",
  "heroes": [
   {
    "hero": "hero_atlas",
@@ -808,6 +808,11 @@
    "name_post": "바이퍼",
    "name_en": "Vyper",
    "builds": [
+    {
+     "id": 412508,
+     "name": "바이퍼 장인 Jiggah NA",
+     "extra": false
+    },
     {
      "id": 248883,
      "name": "AUSKR FaxFox KR",

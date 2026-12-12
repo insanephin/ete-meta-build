@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "post_updated": "2026-12-11",
+ "post_updated": "2026-12-12",
  "heroes": [
   {
    "hero": "hero_atlas",
@@ -358,8 +358,8 @@
      "extra": false
     },
     {
-     "id": 743479,
-     "name": "전 Pulsar Teru KR(스피릿)",
+     "id": 1059041,
+     "name": "Glorp Stone sheeep ASIA(스피릿)",
      "extra": false
     }
    ],
@@ -633,8 +633,8 @@
      "extra": false
     },
     {
-     "id": 369681,
-     "name": "New Legacy dew NA(건)",
+     "id": 1020771,
+     "name": "C9 average NA",
      "extra": false
     },
     {
@@ -798,6 +798,11 @@
      "id": 998642,
      "name": "Buff Enjoyers hoot EU",
      "extra": false
+    },
+    {
+     "id": 1061585,
+     "name": "Buff Enjoyers hoot EU(건)",
+     "extra": true
     }
    ],
    "note": null

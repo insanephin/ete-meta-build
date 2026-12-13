@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "post_updated": "2026-12-12",
+ "post_updated": "2026-12-13",
  "heroes": [
   {
    "hero": "hero_atlas",
@@ -481,8 +481,8 @@
    "name_en": "Mo & Krill",
    "builds": [
     {
-     "id": 950973,
-     "name": "전 Pulsar Teru KR",
+     "id": 634791,
+     "name": "Kastalia kapten EU",
      "extra": false
     },
     {
@@ -491,7 +491,7 @@
      "extra": false
     }
    ],
-   "note": "Bischu 님이 L-R 빌드 만드시면 대체 하겠습니다."
+   "note": null
   },
   {
    "hero": "hero_nurse",
@@ -752,8 +752,8 @@
      "extra": false
     },
     {
-     "id": 743488,
-     "name": "전 Pulsar Teru KR(건)",
+     "id": 811372,
+     "name": "Team Focus 951 CN(건)",
      "extra": false
     }
    ],

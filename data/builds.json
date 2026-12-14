@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "post_updated": "2026-12-13",
+ "post_updated": "2026-12-14",
  "heroes": [
   {
    "hero": "hero_atlas",
@@ -58,7 +58,7 @@
     },
     {
      "id": 965556,
-     "name": "Team Focus Egg Man CN(심화)",
+     "name": "전 Team Focus Egg Man CN(심화)",
      "extra": false
     },
     {
@@ -210,8 +210,8 @@
      "extra": false
     },
     {
-     "id": 371055,
-     "name": "Leviathan ABL EU(펀치)",
+     "id": 957249,
+     "name": "Team Focus Just CN(펀치)",
      "extra": false
     }
    ],
@@ -714,12 +714,12 @@
      "extra": false
     },
     {
-     "id": 1018891,
-     "name": "Leviathan sanya_sniper EU",
+     "id": 1050373,
+     "name": "Team Focus Just CN(펀치)",
      "extra": false
     }
    ],
-   "note": "최근 스크림과 대회에서 펀치 베네터를 많이 하고 있습니다. 초중반에 교전도 쌔고 그린 아이템을 많이 챙겨서 후반엔 쉬브, 실버처럼 서브 앞라인 느낌으로 사용하고 있습니다. 랭크에서는 빌드와 같이 후반에 건+탱으로 가시면 될 것 같습니다."
+   "note": "최근 스크림과 대회에서 펀치 베네터를 많이 하고 있습니다. 초중반에 교전도 쌔고 그린 아이템을 많이 챙겨서 후반엔 쉬브, 실버처럼 서브 앞라인 느낌으로 사용하고 있습니다."
   },
   {
    "hero": "hero_frank",

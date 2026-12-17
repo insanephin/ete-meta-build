@@ -17,7 +17,7 @@ import package, vpk
 out = sys.argv[2]
 package.package(out)
 result = {}
-for name in (package.ZIP, package.OFFLINE_ZIP):
+for name in (package.ZIP,):
     with zipfile.ZipFile(os.path.join(out, name)) as z:
         z.extract(package.PAK, os.path.join(out, "unzipped", name))
         listing = z.namelist()
@@ -28,14 +28,13 @@ for name in (package.ZIP, package.OFFLINE_ZIP):
 print(json.dumps(result))
 `;
 
-let dir, built, data;
+let dir, built;
 
 before(() => {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), "asb-package-"));
     const res = spawnSync(PYTHON, ["-I", "-c", READ, ROOT, dir], { encoding: "utf8" });
     assert.equal(res.status, 0, res.stderr || res.stdout);
     built = JSON.parse(res.stdout.trim().split("\n").pop());
-    data = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "builds.json"), "utf8"));
 });
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
@@ -55,10 +54,10 @@ function boot(zipName) {
     return { env, status: () => env.context.FindChildTraverse("AsbStatus").text };
 }
 
-test("both zips hold the mod VPK", () => {
+test("the zip holds the mod VPK", () => {
     assert.deepEqual(built["ete-meta-build.zip"].files, ["pak90_dir.vpk"]);
-    assert.deepEqual(built["ete-meta-build-offline.zip"].files, ["pak90_dir.vpk"]);
-    assert.ok(fs.existsSync(path.join(dir, "pak90_dir.vpk")), "standalone VPK for the release is the regular one");
+    assert.ok(fs.existsSync(path.join(dir, "pak90_dir.vpk")), "standalone VPK for the release");
+    assert.ok(!fs.existsSync(path.join(dir, "ete-meta-build-offline.zip")), "no offline release");
 });
 
 test("the regular release has no build data and loads it online", async () => {
@@ -68,13 +67,4 @@ test("the regular release has no build data and loads it online", async () => {
     await s.env.advance(5000);
     assert.equal(s.env.views.length, 1);
     assert.equal(s.status(), "업데이트 2099-01-01");
-});
-
-test("the offline release carries the build data and never goes online", async () => {
-    const s = boot("ete-meta-build-offline.zip");
-    assert.equal(s.status(), "업데이트 " + data.post_updated + " · 오프라인 버전");
-    await s.env.advance(5000);
-    assert.equal(s.env.views.length, 0, "no web view is opened");
-    assert.equal(s.status(), "업데이트 " + data.post_updated + " · 오프라인 버전");
-    assert.ok(s.env.context.FindChildTraverse("AsbHeroList").Children().length > 0);
 });

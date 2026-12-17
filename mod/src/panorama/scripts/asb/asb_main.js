@@ -9,6 +9,7 @@ var ASB = (function () {
     var RESULT_GRACE = 250;
     var SETTLE = 150;
     var TEXT_SETTLE = 50;
+    var WRONG_SAME = 500;
     var MAX_REFRESH = 3;
     var STALE_CHECK = 0.5;
     var STATUS_HOLD = 4;
@@ -48,6 +49,7 @@ var ASB = (function () {
     var hookedTabs = [];
     var otherTabOn = false;
     var ignoreTab = null;
+    var detailsByName = {};
 
     function log(msg) { $.Msg("[ASB] " + msg); }
     function root() { return $.GetContextPanel(); }
@@ -302,9 +304,11 @@ var ASB = (function () {
         return labels.length ? labels[0].text : "";
     }
 
-    function detailsShows(id) {
-        return detailsId().indexOf(String(id)) >= 0;
+    function showsId(text, id) {
+        return new RegExp("(^|[^0-9])" + String(id) + "($|[^0-9])").test(text);
     }
+
+    function detailsShows(id) { return showsId(detailsId(), id); }
 
     function clearSearch() {
         var entry = find("SearchTextEntry");
@@ -330,9 +334,13 @@ var ASB = (function () {
 
     function resultKey(items) {
         return items.map(function (p) {
-            var names = p.FindChildrenWithClassTraverse("BuildName");
-            return names.length ? names[0].text : "?";
+            return resultName(p) || "?";
         }).join("\n");
+    }
+
+    function resultName(item) {
+        var names = item.FindChildrenWithClassTraverse("BuildName");
+        return names.length ? names[0].text : "";
     }
 
     function search(id, onDone) {
@@ -376,8 +384,25 @@ var ASB = (function () {
 
     function selectAndVerify(id, item, cb) {
         if (detailsShows(id) && item.BHasClass("Selected")) { cb(true); return; }
+        var shownBefore = detailsId();
         function verify() {
-            waitFor(function () { return detailsShows(id); }, SELECT_TIMEOUT, cb);
+            var matchedAt = 0, wrongAt = 0, wrong = false;
+            waitFor(function () {
+                var shown = item.IsValid() && item.BHasClass("Selected") ? detailsId() : "";
+                if (!shown) { matchedAt = 0; wrongAt = 0; return false; }
+                if (!showsId(shown, id)) {
+                    matchedAt = 0;
+                    if (!wrongAt) wrongAt = now();
+                    if (now() - wrongAt < (shown === shownBefore ? WRONG_SAME : SETTLE)) return false;
+                    wrong = true;
+                } else {
+                    wrongAt = 0;
+                    if (!matchedAt) matchedAt = now();
+                    if (now() - matchedAt < TEXT_SETTLE) return false;
+                }
+                detailsByName[resultName(item)] = shown;
+                return true;
+            }, SELECT_TIMEOUT, function (ok) { cb(ok && !wrong); });
         }
         if (!item.BHasClass("Selected")) {
             activate(item);
@@ -391,13 +416,10 @@ var ASB = (function () {
         });
     }
 
-    function shownItem(id) {
-        var entry = find("SearchTextEntry");
-        if (!entry || entry.text !== String(id) || !root().BHasClass("ShowPublicBuilds") ||
-            root().BHasClass("BuildsLoading")) return null;
-        var items = visibleResults();
-        if (items.length !== 1 || shownResult.id !== id || shownResult.key !== resultKey(items)) return null;
-        return items[0];
+    function candidateRank(item, id) {
+        var seen = detailsByName[resultName(item)];
+        if (seen == null) return 1;
+        return showsId(seen, id) ? 0 : 2;
     }
 
     function startSearch(id, onDone) {
@@ -431,11 +453,6 @@ var ASB = (function () {
         if (action === previewBuild) markPreview(null);
         var retried = false;
 
-        var shown = shownItem(id);
-        if (shown && (action === favoriteBuild || detailsShows(id))) {
-            action(id, shown, function (cb) { cb(true); });
-            return;
-        }
         startSearch(id, pick);
 
         function retry() {
@@ -446,20 +463,31 @@ var ASB = (function () {
         }
 
         function pick(items) {
-            if (items.length !== 1) {
-                if (items.length > 1 && retry()) return;
-                endRun(fail("search", id, null, items.length === 0
-                    ? "빌드 " + id + "을(를) 찾지 못했습니다. (삭제되었거나 다른 영웅의 빌드)"
-                    : "빌드 " + id + " 검색 결과가 " + items.length + "개라 중단했습니다."));
+            if (items.length === 0) {
+                endRun(fail("search", id, null, "빌드 " + id + "을(를) 찾지 못했습니다. (삭제되었거나 다른 영웅의 빌드)"));
                 return;
             }
-            var item = items[0];
-            action(id, item, function (cb) {
+            if (items.length === 1 && action === favoriteBuild) {
+                action(id, items[0]);
+                return;
+            }
+            items = items.map(function (item, i) { return { item: item, rank: candidateRank(item, id), i: i }; })
+                .sort(function (a, b) { return a.rank - b.rank || a.i - b.i; })
+                .map(function (c) { return c.item; });
+            var candidate = 0;
+            function tryCandidate() {
+                var item = items[candidate++];
                 selectAndVerify(id, item, function (ok) {
+                    if (!ok && candidate < items.length) { tryCandidate(); return; }
                     if (!ok && retry()) return;
-                    cb(ok);
+                    if (!ok) {
+                        endRun(fail("search", id, item, "빌드 " + id + " 검색 결과의 빌드ID를 확인하지 못했습니다."));
+                        return;
+                    }
+                    action(id, item);
                 });
-            });
+            }
+            tryCandidate();
         }
     }
 
@@ -469,26 +497,21 @@ var ASB = (function () {
         if (previewRow) previewRow.AddClass("Selected");
     }
 
-    function previewBuild(id, item, verify) {
-        verify(function (ok) {
-            markPreview(ok ? rowById[id] : null);
-            endRun(ok ? "빌드 " + id + " 미리보기" : fail("preview", id, item, "빌드 " + id + " 확인 실패"), ok && root().BHasClass("AsbShowCommunity"));
-        });
+    function previewBuild(id) {
+        markPreview(rowById[id]);
+        endRun("빌드 " + id + " 미리보기", root().BHasClass("AsbShowCommunity"));
     }
 
-    function useBuild(id, item, verify) {
-        verify(function (ok) {
-            if (!ok) { endRun(fail("use", id, item, "빌드 " + id + " 확인 실패 — 적용하지 않았습니다.")); return; }
-            if (!item.BHasClass("ActiveBuild")) {
-                var btn = item.FindChildrenWithClassTraverse("Small").filter(function (p) {
-                    return p.paneltype === "CitadelButton";
-                })[0];
-                if (!activate(btn)) { endRun(fail("use button", id, item, "빌드 사용 버튼을 찾지 못했습니다.")); return; }
-            }
-            endRun(null);
-            var popup = ancestor("PopupBuildBrowser");
-            if (popup) activate(popup.FindChildTraverse("LeftCommandPanel"));
-        });
+    function useBuild(id, item) {
+        if (!item.BHasClass("ActiveBuild")) {
+            var btn = item.FindChildrenWithClassTraverse("Small").filter(function (p) {
+                return p.paneltype === "CitadelButton";
+            })[0];
+            if (!activate(btn)) { endRun(fail("use button", id, item, "빌드 사용 버튼을 찾지 못했습니다.")); return; }
+        }
+        endRun(null);
+        var popup = ancestor("PopupBuildBrowser");
+        if (popup) activate(popup.FindChildTraverse("LeftCommandPanel"));
     }
 
     function favoriteBuild(id, item) {

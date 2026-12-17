@@ -117,3 +117,144 @@ test("extra builds carry a 번외 badge and keep the data order", () => {
     });
     assert.deepEqual(shown, ["[번외] 번외 A", "메타 A"]);
 });
+
+async function untilDone(s, ms = 12000) {
+    for (let t = 0; t < ms; t += 50) {
+        const text = s.status();
+        if (/미리보기|추가했습니다|이미|못했|없습니다|실패|중단|취소|초과/.test(text)) return text;
+        await s.env.advance(50, 50);
+    }
+    return s.status();
+}
+
+function fakeSearch(env, rows) {
+    const $ = env.$;
+    const results = env.context.FindChildTraverse("HeroBuildList");
+    const details = env.context.FindChildTraverse("BuildDetails");
+    const state = { rows, favorited: [], used: [] };
+    env.context.FindChildTraverse("AsbTabPublicBuilds").SetPanelEvent("onactivate", () => env.context.AddClass("ShowPublicBuilds"));
+    env.context.FindChildTraverse("RefreshButton").SetPanelEvent("onactivate", () => {
+        results.RemoveAndDeleteChildren();
+        state.rows.forEach((result) => {
+            const item = $.CreatePanel("Panel", results, "");
+            item.AddClass("HeroBuildListItem");
+            item.AddClass("PublicBuild");
+            const nameLabel = $.CreatePanel("Label", item, "");
+            nameLabel.AddClass("BuildName");
+            nameLabel.text = result.name;
+            const star = $.CreatePanel("Panel", item, "FavoriteIcon");
+            star.SetPanelEvent("onactivate", () => { item.AddClass("Favorite"); state.favorited.push(result.id); });
+            const use = $.CreatePanel("CitadelButton", item, "", { "class": "Small" });
+            use.SetPanelEvent("onactivate", () => { item.AddClass("ActiveBuild"); state.used.push(result.id); });
+            item.SetPanelEvent("onactivate", () => {
+                if (item.BHasClass("Selected")) {
+                    item.RemoveClass("Selected");
+                    details.RemoveAndDeleteChildren();
+                    return;
+                }
+                results.Children().forEach((candidate) => candidate.SetHasClass("Selected", candidate === item));
+                details.RemoveAndDeleteChildren();
+                const buildId = $.CreatePanel("Label", details, "");
+                buildId.AddClass("BuildID");
+                buildId.text = String(result.id);
+            });
+        });
+    });
+    return state;
+}
+
+test("same-author builds: an ID search with two results is resolved by the details BuildID", async () => {
+    const data = fixtureData();
+    data.heroes[0].builds = [
+        { id: 743484, name: "전 Pulsar Teru KR(폭탄)", extra: false },
+        { id: 770585, name: "전 Pulsar Teru KR(카빈)", extra: false },
+    ];
+    const s = setup({ baked: data, fetch: () => new Promise(() => {}) });
+    const { env } = s;
+    const results = env.context.FindChildTraverse("HeroBuildList");
+    const game = fakeSearch(env, [
+        { id: 770585, name: "Teru(Carbine)" },
+        { id: 743484, name: "Teru" },
+    ]);
+    s.ASB.Init();
+    s.heroButton(data.heroes[0].name_ko).activate();
+    const rows = () => env.context.FindChildTraverse("AsbBuildList").FindChildrenWithClassTraverse("AsbBuildRow");
+    const buttons = (i) => rows()[i].Children().filter((p) => p.paneltype === "CitadelButton");
+
+    const started = Date.now();
+    rows()[0].FindChildrenWithClassTraverse("AsbBuildInfo")[0].activate();
+    assert.equal(await untilDone(s), "빌드 743484 미리보기", env.logs.join("\n"));
+    assert.ok(Date.now() - started < 1500, "skips the wrong result without waiting for the select timeout");
+    assert.ok(results.Children()[1].BHasClass("Selected"), "previews the result whose BuildID matches");
+    assert.ok(rows()[0].BHasClass("Selected"));
+
+    buttons(1)[1].activate();
+    assert.match(await untilDone(s), /빌드 770585 즐겨찾기에 추가했습니다/, env.logs.join("\n"));
+    assert.deepEqual(game.favorited, [770585]);
+
+    buttons(0)[0].activate();
+    await env.advance(6000, 50);
+    assert.deepEqual(game.used, [743484], env.logs.join("\n"));
+});
+
+test("favorite of a single search result does not select it", async () => {
+    const data = fixtureData();
+    data.heroes[0].builds = [{ id: 770585, name: "카빈", extra: false }];
+    const s = setup({ baked: data, fetch: () => new Promise(() => {}) });
+    const { env } = s;
+    const results = env.context.FindChildTraverse("HeroBuildList");
+    const game = fakeSearch(env, [{ id: 770585, name: "Teru(Carbine)" }]);
+    s.ASB.Init();
+    s.heroButton(data.heroes[0].name_ko).activate();
+    const row = env.context.FindChildTraverse("AsbBuildList").FindChildrenWithClassTraverse("AsbBuildRow")[0];
+    row.Children().filter((p) => p.paneltype === "CitadelButton")[1].activate();
+    assert.match(await untilDone(s), /빌드 770585 즐겨찾기에 추가했습니다/, env.logs.join("\n"));
+    assert.deepEqual(game.favorited, [770585]);
+    assert.ok(!results.Children()[0].BHasClass("Selected"), "single result is favorited without selecting it");
+});
+
+test("same-author builds: the other build shown first does not stall the next run", async () => {
+    const data = fixtureData();
+    data.heroes[0].builds = [
+        { id: 743484, name: "전 Pulsar Teru KR(폭탄)", extra: false },
+        { id: 770585, name: "전 Pulsar Teru KR(카빈)", extra: false },
+    ];
+    const s = setup({ baked: data, fetch: () => new Promise(() => {}) });
+    const { env } = s;
+    const results = env.context.FindChildTraverse("HeroBuildList");
+    fakeSearch(env, [
+        { id: 743484, name: "Teru" },
+        { id: 770585, name: "Teru(Carbine)" },
+    ]);
+    s.ASB.Init();
+    s.heroButton(data.heroes[0].name_ko).activate();
+    const info = (i) => env.context.FindChildTraverse("AsbBuildList").FindChildrenWithClassTraverse("AsbBuildInfo")[i];
+
+    info(0).activate();
+    assert.equal(await untilDone(s), "빌드 743484 미리보기", env.logs.join("\n"));
+
+    const started = Date.now();
+    info(1).activate();
+    assert.equal(await untilDone(s), "빌드 770585 미리보기", env.logs.join("\n"));
+    assert.ok(Date.now() - started < 1500, "took " + (Date.now() - started) + "ms");
+    assert.ok(results.Children()[1].BHasClass("Selected"));
+});
+
+test("a single result with another ID is neither previewed nor used", async () => {
+    const data = fixtureData();
+    data.heroes[0].builds = [{ id: 743484, name: "폭탄", extra: false }];
+    const s = setup({ baked: data, fetch: () => new Promise(() => {}) });
+    const { env } = s;
+    const game = fakeSearch(env, [{ id: 743485, name: "Teru" }]);
+    s.ASB.Init();
+    s.heroButton(data.heroes[0].name_ko).activate();
+    const row = env.context.FindChildTraverse("AsbBuildList").FindChildrenWithClassTraverse("AsbBuildRow")[0];
+
+    row.FindChildrenWithClassTraverse("AsbBuildInfo")[0].activate();
+    assert.match(await untilDone(s), /빌드 743484 검색 결과의 빌드ID를 확인하지 못했습니다/, env.logs.join("\n"));
+    assert.ok(!row.BHasClass("Selected"), "does not mark the wrong ID as previewed");
+
+    row.Children().filter((p) => p.paneltype === "CitadelButton")[0].activate();
+    assert.match(await untilDone(s), /빌드ID를 확인하지 못했습니다/);
+    assert.deepEqual(game.used, []);
+});

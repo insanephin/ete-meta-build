@@ -221,4 +221,6 @@ function addTabMod(env, tabs, { startOn = false } = {}) {
     return mod;
 }
 
-module.exports = { createEnv, addTabBar, addTabMod, fixtureText, fixtureData, okFetch, RELAY_URL };
+const PYTHON = process.platform === "win32" ? "python" : "python3";
+
+module.exports = { createEnv, addTabBar, addTabMod, fixtureText, fixtureData, okFetch, RELAY_URL, PYTHON };

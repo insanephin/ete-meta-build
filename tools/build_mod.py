@@ -1,5 +1,4 @@
 import argparse
-import json
 import os
 import shutil
 import subprocess
@@ -13,10 +12,8 @@ DEFAULT_CS2 = "D:/Steam/steamapps/common/Counter-Strike Global Offensive"
 
 
 def bake(content_dir):
-    with open(package.DATA, encoding="utf-8") as f:
-        data = json.load(f)
     with open(os.path.join(content_dir, *package.GENERATED.split("/")), "wb") as f:
-        f.write(package.data_js(data))
+        f.write(package.data_js(package.load_data()))
 
 
 def compile_addon(cs2_root, addon, stage):

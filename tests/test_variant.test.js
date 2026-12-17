@@ -6,15 +6,14 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
-const { createEnv, addTabBar, fixtureData, okFetch } = require("./harness/panorama.js");
+const { createEnv, addTabBar, fixtureData, okFetch, PYTHON } = require("./harness/panorama.js");
 
 const ROOT = path.resolve(__dirname, "..");
 let dir;
 
 before(() => {
     dir = fs.mkdtempSync(path.join(os.tmpdir(), "asb-test-variant-"));
-    const python = process.platform === "win32" ? "python" : "python3";
-    const res = spawnSync(python, ["-I", path.join(ROOT, "tools", "test_variant.py"), "--emit", dir, "--release", "."], { encoding: "utf8" });
+    const res = spawnSync(PYTHON, ["-I", path.join(ROOT, "tools", "test_variant.py"), "--emit", dir, "--release", "."], { encoding: "utf8" });
     assert.equal(res.status, 0, res.stderr || res.stdout);
 });
 after(() => fs.rmSync(dir, { recursive: true, force: true }));

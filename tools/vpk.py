@@ -86,4 +86,3 @@ def pack(src_dir, out_path):
     header = struct.pack("<IIIIIII", SIG, 2, len(tree_bytes), 0, 0, 0, 0)
     with open(out_path, "wb") as f:
         f.write(header + tree_bytes + data)
-    return sorted(files)

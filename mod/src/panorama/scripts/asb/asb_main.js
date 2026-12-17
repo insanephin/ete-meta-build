@@ -31,7 +31,7 @@ var ASB = (function () {
 
     var data = (typeof ASB_BAKED !== "undefined") ? ASB_BAKED : null;
     var baked = data;
-    var liveState = "loading";
+    var liveState = (typeof ASB_OFFLINE !== "undefined" && ASB_OFFLINE === true) ? "offline" : "loading";
     var pendingData = null;
     var selectedHero = null;
     var currentHero = null;
@@ -57,8 +57,9 @@ var ASB = (function () {
     function now() { return Date.now(); }
 
     function baseStatus() {
-        if (!data) return liveState === "failed" ? "빌드 데이터를 불러오지 못했습니다." : "빌드 데이터를 불러오는 중…";
+        if (!data) return liveState === "loading" ? "빌드 데이터를 불러오는 중…" : "빌드 데이터를 불러오지 못했습니다.";
         var text = "업데이트 " + data.post_updated;
+        if (liveState === "offline") return text + " · 오프라인 버전";
         if (liveState === "loading") return text + " · 최신 데이터 확인 중…";
         if (liveState === "failed") return text + " · 내장 데이터 (최신 데이터를 불러오지 못함)";
         return text;
@@ -569,7 +570,7 @@ var ASB = (function () {
             renderHeroes();
             data.heroes.forEach(function (h) { if (h.hero === currentHero) selectHero(h); });
         }
-        if (typeof ASB_LIVE === "undefined") liveState = "failed";
+        if (liveState === "loading" && typeof ASB_LIVE === "undefined") liveState = "failed";
         setStatus(baseStatus());
         if (liveState === "loading") ASB_LIVE.Load(root(), onLive);
     }

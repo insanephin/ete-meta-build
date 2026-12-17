@@ -42,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/ete-meta-build.zip dist/pak90_dir.vpk \
+          gh release create "$GITHUB_REF_NAME" dist/ete-meta-build.zip dist/ete-meta-build-offline.zip dist/pak90_dir.vpk \
             --verify-tag \
             --title "$GITHUB_REF_NAME" \
             --notes-file dist/notes.md

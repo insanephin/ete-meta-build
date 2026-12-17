@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "post_updated": "2026-12-15",
+ "post_updated": "2026-12-17",
  "heroes": [
   {
    "hero": "hero_atlas",
@@ -52,13 +52,13 @@
    "name_en": "Baba",
    "builds": [
     {
-     "id": 1055799,
-     "name": "OT fletch OCE(L-R)",
+     "id": 1069204,
+     "name": "AUSKR Bischu",
      "extra": false
     },
     {
-     "id": 965556,
-     "name": "전 Team Focus Egg Man CN(심화)",
+     "id": 1055799,
+     "name": "OT fletch OCE",
      "extra": false
     },
     {
@@ -67,7 +67,7 @@
      "extra": true
     }
    ],
-   "note": "Egg Man 빌드를 L-R 빌드로 수정한 게 fletch 빌드입니다. L-R로 사용하실 거면 fletch 빌드, 심화 버전을 사용하실 거면 Egg Man 빌드를 사용하시면 될 것 같습니다."
+   "note": null
   },
   {
    "hero": "hero_bebop",
@@ -162,8 +162,8 @@
      "extra": false
     },
     {
-     "id": 997725,
-     "name": "전 YFP LordNM NA",
+     "id": 900368,
+     "name": "데드맨 대니 장인 Lavabolt NA",
      "extra": false
     }
    ],
@@ -224,8 +224,8 @@
    "name_en": "Dynamo",
    "builds": [
     {
-     "id": 782979,
-     "name": "전 Abrahams saintmxsm EU",
+     "id": 1064847,
+     "name": "YFP Zirbzy NA",
      "extra": false
     },
     {
@@ -243,8 +243,8 @@
    "name_en": "Graves",
    "builds": [
     {
-     "id": 930338,
-     "name": "New Legacy eido NA",
+     "id": 1070301,
+     "name": "Buff Enjoyers hoot EU",
      "extra": false
     },
     {
@@ -262,13 +262,13 @@
    "name_en": "Grey Talon",
    "builds": [
     {
-     "id": 648768,
-     "name": "AUSKR Fragmaz OCE",
+     "id": 723432,
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
-     "id": 949996,
-     "name": "Leviathan ABL EU",
+     "id": 648768,
+     "name": "AUSKR Fragmaz OCE",
      "extra": false
     }
    ],
@@ -324,8 +324,8 @@
    "name_en": "Infernus",
    "builds": [
     {
-     "id": 796347,
-     "name": "Buff Enjoyers LIGHTBRINGER EU",
+     "id": 1073490,
+     "name": "전 Melee Creeps DMB NA",
      "extra": false
     },
     {
@@ -348,6 +348,11 @@
    "name_en": "Ivy",
    "builds": [
     {
+     "id": 1059041,
+     "name": "Glorp Stone sheeep ASIA(스피릿)",
+     "extra": false
+    },
+    {
      "id": 816348,
      "name": "Kastalia oses EU(건)",
      "extra": false
@@ -355,11 +360,6 @@
     {
      "id": 930612,
      "name": "전 Melee Creeps birdee NA(서폿)",
-     "extra": false
-    },
-    {
-     "id": 1059041,
-     "name": "Glorp Stone sheeep ASIA(스피릿)",
      "extra": false
     }
    ],
@@ -576,12 +576,12 @@
      "extra": false
     },
     {
-     "id": 967795,
-     "name": "Buff Enjoyers LIGHTBRINGER EU(탱)",
+     "id": 1065641,
+     "name": "Leviathan Dimov EU(탱)",
      "extra": true
     }
    ],
-   "note": null
+   "note": "탱 빌드는 Leviathan Dimov 선수가 대회에서 한 빌드를 다른 분이 올려두신겁니다."
   },
   {
    "hero": "hero_familiar",
@@ -676,12 +676,12 @@
      "extra": false
     },
     {
-     "id": 668231,
-     "name": "Kastalia oses EU(스피릿+1스)",
-     "extra": true
+     "id": 992292,
+     "name": "싱클레어 장인 Mikey NA(1스)",
+     "extra": false
     }
    ],
-   "note": null
+   "note": "싱클은 난이도가 높은 영웅이지만 만약 하신다면 상대에 다이나모, 래쉬, 포켓 같은 궁 복사하기 좋은 영웅들이 있다면 궁+유틸 빌드를, 그게 아니라면 1스 빌드를 추천드립니다. (작은 팁은 랭크에서 다이나모를 열어두고 영웅 교체 창을 보고 있으면 상대에 다이나모가 첫 픽으로 나오지 않아도 스왑을 한지 안한지 볼 수 있습니다.)"
   },
   {
    "hero": "hero_chessmaster",
@@ -690,13 +690,18 @@
    "name_en": "Solomon",
    "builds": [
     {
-     "id": 1042010,
-     "name": "솔로몬 장인 lay NA",
+     "id": 872540,
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
-     "id": 924417,
-     "name": "Leviathan Dimov EU",
+     "id": 1073419,
+     "name": "C9 average NA",
+     "extra": false
+    },
+    {
+     "id": 1042010,
+     "name": "솔로몬 장인 lay NA",
      "extra": false
     }
    ],
@@ -771,11 +776,6 @@
      "extra": false
     },
     {
-     "id": 906903,
-     "name": "Leviathan ABL EU",
-     "extra": false
-    },
-    {
      "id": 902738,
      "name": "New Legacy eido NA",
      "extra": false
@@ -795,14 +795,9 @@
      "extra": false
     },
     {
-     "id": 998642,
-     "name": "Buff Enjoyers hoot EU",
-     "extra": false
-    },
-    {
      "id": 1061585,
      "name": "Buff Enjoyers hoot EU(건)",
-     "extra": true
+     "extra": false
     }
    ],
    "note": null
@@ -840,11 +835,6 @@
     {
      "id": 357243,
      "name": "Kastalia oses EU",
-     "extra": false
-    },
-    {
-     "id": 783652,
-     "name": "전 Pulsar crayon NA",
      "extra": false
     }
    ],

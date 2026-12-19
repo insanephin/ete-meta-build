@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "post_updated": "2026-12-17",
+ "post_updated": "2026-12-19",
  "heroes": [
   {
    "hero": "hero_atlas",
@@ -386,17 +386,17 @@
    "name_en": "Lady Geist",
    "builds": [
     {
-     "id": 749269,
-     "name": "Kastalia oses EU",
+     "id": 980736,
+     "name": "C9 average NA(스피릿)",
      "extra": false
     },
     {
-     "id": 972411,
-     "name": "전 Pulsar crayon NA",
+     "id": 749269,
+     "name": "Kastalia oses EU(건)",
      "extra": false
     }
    ],
-   "note": "라인 클리어 GOAT 딜 GOAT 탱킹 GOAT"
+   "note": null
   },
   {
    "hero": "hero_lash",

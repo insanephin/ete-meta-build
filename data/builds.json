@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "post_updated": "2026-12-19",
+ "post_updated": "2026-12-27",
  "heroes": [
   {
    "hero": "hero_atlas",
@@ -62,8 +62,8 @@
      "extra": false
     },
     {
-     "id": 859407,
-     "name": "전 Pulsar crayon NA(건)",
+     "id": 1093702,
+     "name": "Leviathan together EU(건)",
      "extra": true
     }
    ],
@@ -143,7 +143,7 @@
      "extra": false
     },
     {
-     "id": 470300,
+     "id": 1094867,
      "name": "Glorp Stone DiscoVirtuoso OCE",
      "extra": false
     }
@@ -286,8 +286,8 @@
      "extra": false
     },
     {
-     "id": 514170,
-     "name": "Kastalia oses EU",
+     "id": 1099888,
+     "name": "C9 average NA",
      "extra": false
     },
     {
@@ -310,6 +310,11 @@
      "extra": false
     },
     {
+     "id": 892539,
+     "name": "Leviathan ABL EU(스피릿)",
+     "extra": false
+    },
+    {
      "id": 1039076,
      "name": "C9 Zeno NA(건)",
      "extra": false
@@ -329,13 +334,13 @@
      "extra": false
     },
     {
-     "id": 806264,
-     "name": "Leviathan ABL EU",
+     "id": 1090646,
+     "name": "Buff Enjoyers Zerggy EU",
      "extra": false
     },
     {
      "id": 822975,
-     "name": "Leviathan Together EU",
+     "name": "Leviathan Together EU(달리기)",
      "extra": false
     }
    ],
@@ -392,7 +397,7 @@
     },
     {
      "id": 749269,
-     "name": "Kastalia oses EU(건)",
+     "name": "Kastalia oses EU(스피릿)",
      "extra": false
     }
    ],
@@ -411,8 +416,8 @@
     },
     {
      "id": 860579,
-     "name": "전 YFP LordNM NA(스피릿)",
-     "extra": false
+     "name": "YFP LordNM NA(스피릿)",
+     "extra": true
     }
    ],
    "note": null
@@ -528,6 +533,11 @@
    "name_en": "Paradox",
    "builds": [
     {
+     "id": 814924,
+     "name": "Leviathan ABL EU(선택)",
+     "extra": false
+    },
+    {
      "id": 743484,
      "name": "전 Pulsar Teru KR(폭탄)",
      "extra": false
@@ -593,6 +603,11 @@
      "id": 743485,
      "name": "전 Pulsar Teru KR",
      "extra": false
+    },
+    {
+     "id": 1093003,
+     "name": "Buff Enjoyers Zerggy EU(건)",
+     "extra": true
     }
    ],
    "note": null
@@ -604,13 +619,13 @@
    "name_en": "Seven",
    "builds": [
     {
-     "id": 985834,
-     "name": "C9 JonJon NA",
+     "id": 378177,
+     "name": "Kastalia oses EU",
      "extra": false
     },
     {
-     "id": 378177,
-     "name": "Kastalia oses EU",
+     "id": 985834,
+     "name": "C9 JonJon NA",
      "extra": false
     },
     {
@@ -652,8 +667,8 @@
    "name_en": "Silver",
    "builds": [
     {
-     "id": 789921,
-     "name": "Buff Enjoyers hoot EU",
+     "id": 1074068,
+     "name": "Team Focus FONO CN",
      "extra": false
     },
     {
@@ -690,17 +705,12 @@
    "name_en": "Solomon",
    "builds": [
     {
-     "id": 872540,
-     "name": "Kastalia oses EU",
-     "extra": false
-    },
-    {
      "id": 1073419,
      "name": "C9 average NA",
      "extra": false
     },
     {
-     "id": 1042010,
+     "id": 1024826,
      "name": "솔로몬 장인 lay NA",
      "extra": false
     }
@@ -714,13 +724,18 @@
    "name_en": "Venator",
    "builds": [
     {
-     "id": 905815,
-     "name": "Kastalia oses EU",
+     "id": 864093,
+     "name": "Buff Enjoyers cosmetical EU",
      "extra": false
     },
     {
      "id": 1050373,
      "name": "Team Focus Just CN(펀치)",
+     "extra": false
+    },
+    {
+     "id": 1096434,
+     "name": "YFP Goober NA(펀치)",
      "extra": false
     }
    ],
@@ -752,13 +767,13 @@
    "name_en": "Vindicta",
    "builds": [
     {
-     "id": 1040001,
-     "name": "Leviathan ABL EU(스피릿)",
+     "id": 811372,
+     "name": "Team Focus 951 CN(건)",
      "extra": false
     },
     {
-     "id": 811372,
-     "name": "Team Focus 951 CN(건)",
+     "id": 1040001,
+     "name": "Leviathan ABL EU(스피릿)",
      "extra": false
     }
    ],
@@ -776,8 +791,8 @@
      "extra": false
     },
     {
-     "id": 902738,
-     "name": "New Legacy eido NA",
+     "id": 906903,
+     "name": "Leviathan ABL EU",
      "extra": false
     }
    ],
@@ -790,8 +805,8 @@
    "name_en": "Viscous",
    "builds": [
     {
-     "id": 861807,
-     "name": "YFP Goober NA",
+     "id": 672379,
+     "name": "Glorp Stone DiscoVirtuoso OCE",
      "extra": false
     },
     {
@@ -867,7 +882,7 @@
    "builds": [
     {
      "id": 720681,
-     "name": "Leviathan ABL EU",
+     "name": "Leviathan ABL EU(스피릿)",
      "extra": false
     },
     {

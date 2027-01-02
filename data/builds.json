@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "post_updated": "2026-12-27",
+ "post_updated": "2027-01-02",
  "heroes": [
   {
    "hero": "hero_atlas",
@@ -53,18 +53,18 @@
    "builds": [
     {
      "id": 1069204,
-     "name": "AUSKR Bischu",
+     "name": "AUSKR Bischu KR",
+     "extra": false
+    },
+    {
+     "id": 1103898,
+     "name": "AUSKR Bischu KR(건)",
      "extra": false
     },
     {
      "id": 1055799,
      "name": "OT fletch OCE",
      "extra": false
-    },
-    {
-     "id": 1093702,
-     "name": "Leviathan together EU(건)",
-     "extra": true
     }
    ],
    "note": null
@@ -143,7 +143,7 @@
      "extra": false
     },
     {
-     "id": 1094867,
+     "id": 470300,
      "name": "Glorp Stone DiscoVirtuoso OCE",
      "extra": false
     }
@@ -224,13 +224,13 @@
    "name_en": "Dynamo",
    "builds": [
     {
-     "id": 1064847,
-     "name": "YFP Zirbzy NA",
+     "id": 1110433,
+     "name": "C9 average NA",
      "extra": false
     },
     {
-     "id": 384276,
-     "name": "C9 JonJon NA(건)",
+     "id": 1064847,
+     "name": "YFP Zirbzy NA",
      "extra": false
     }
    ],
@@ -588,7 +588,7 @@
     {
      "id": 1065641,
      "name": "Leviathan Dimov EU(탱)",
-     "extra": true
+     "extra": false
     }
    ],
    "note": "탱 빌드는 Leviathan Dimov 선수가 대회에서 한 빌드를 다른 분이 올려두신겁니다."
